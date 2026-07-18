@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dove Recovery House — Dashboard Gallery · Naishal Shah</title>
+  <meta name="description" content="Power BI dashboard screenshots from the Dove Recovery House site selection analysis." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --bg:#07070d; --surface:#0e0e1a; --border:#1c1c2e;
+      --accent:#ff6a1a; --text:#e2e2f0; --muted:#5a5a78; --muted2:#8888aa;
+      --font-display:'Bebas Neue',sans-serif; --font-body:'DM Sans',sans-serif; --font-mono:'JetBrains Mono',monospace;
+    }
+    html, body { height:100%; }
+    body { background:var(--bg); color:var(--text); font-family:var(--font-body); overflow:hidden; }
+    .gallery-header { position:fixed; top:0; left:0; right:0; z-index:10; display:flex; align-items:center; justify-content:space-between; padding:1.2rem clamp(1.2rem,4vw,2.5rem); }
+    .back-link { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2); text-decoration:none; display:flex; align-items:center; gap:.5rem; transition:color .2s; }
+    .back-link:hover { color:var(--accent); }
+    .gallery-title { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:right; }
+    .gallery-stage { height:100vh; display:flex; align-items:center; justify-content:center; padding:5rem 1.5rem 6.5rem; }
+    .gallery-slide { display:none; max-width:100%; max-height:100%; flex-direction:column; align-items:center; gap:1rem; }
+    .gallery-slide.active { display:flex; }
+    .gallery-slide img { max-width:100%; max-height:70vh; width:auto; height:auto; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:var(--surface); }
+    .gallery-caption { font-family:var(--font-mono); font-size:.7rem; color:var(--muted2); letter-spacing:.06em; text-align:center; }
+    .gallery-controls { position:fixed; bottom:0; left:0; right:0; display:flex; align-items:center; justify-content:center; gap:2rem; padding:1.6rem; background:linear-gradient(to top, var(--bg), transparent); }
+    .gallery-nav-btn { width:46px; height:46px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--muted2); font-size:1.1rem; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:border-color .2s, color .2s; }
+    .gallery-nav-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .gallery-counter { font-family:var(--font-mono); font-size:.72rem; color:var(--muted); letter-spacing:.08em; min-width:60px; text-align:center; }
+    @media(max-width:600px) {
+      .gallery-slide img { max-height:56vh; }
+      .gallery-title { display:none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gallery-header">
+    <a href="index.html#projects" class="back-link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back to Portfolio
+    </a>
+    <span class="gallery-title">Dove Recovery House — Dashboards</span>
+  </div>
+
+  <div class="gallery-stage">
+    <div class="gallery-slide active" data-index="0">
+      <img src="images/dove/dashboard/01.webp" alt="Dove Recovery House site selection dashboard screenshot 1" width="800" height="442" />
+      <div class="gallery-caption">Dove Recovery House Site Selection — Dashboard 1 of 5</div>
+    </div>
+    <div class="gallery-slide" data-index="1">
+      <img src="images/dove/dashboard/02.webp" alt="Dove Recovery House site selection dashboard screenshot 2" width="1600" height="900" />
+      <div class="gallery-caption">Dove Recovery House Site Selection — Dashboard 2 of 5</div>
+    </div>
+    <div class="gallery-slide" data-index="2">
+      <img src="images/dove/dashboard/03.webp" alt="Dove Recovery House site selection dashboard screenshot 3" width="800" height="451" />
+      <div class="gallery-caption">Dove Recovery House Site Selection — Dashboard 3 of 5</div>
+    </div>
+    <div class="gallery-slide" data-index="3">
+      <img src="images/dove/dashboard/04.webp" alt="Dove Recovery House site selection dashboard screenshot 4" width="800" height="450" />
+      <div class="gallery-caption">Dove Recovery House Site Selection — Dashboard 4 of 5</div>
+    </div>
+    <div class="gallery-slide" data-index="4">
+      <img src="images/dove/dashboard/05.webp" alt="Dove Recovery House site selection dashboard screenshot 5" width="1600" height="899" />
+      <div class="gallery-caption">Dove Recovery House Site Selection — Dashboard 5 of 5</div>
+    </div>
+  </div>
+
+  <div class="gallery-controls">
+    <button class="gallery-nav-btn" onclick="showSlide(currentSlide-1)" aria-label="Previous dashboard">←</button>
+    <div class="gallery-counter" id="gallery-counter">1 / 5</div>
+    <button class="gallery-nav-btn" onclick="showSlide(currentSlide+1)" aria-label="Next dashboard">→</button>
+  </div>
+
+  <script>
+    var currentSlide = 0;
+    function showSlide(i) {
+      var slides = document.querySelectorAll('.gallery-slide');
+      var idx = ((i % slides.length) + slides.length) % slides.length;
+      for (var j = 0; j < slides.length; j++) slides[j].classList.remove('active');
+      slides[idx].classList.add('active');
+      currentSlide = idx;
+      document.getElementById('gallery-counter').textContent = (idx + 1) + ' / ' + slides.length;
+    }
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowLeft') showSlide(currentSlide - 1);
+      if (e.key === 'ArrowRight') showSlide(currentSlide + 1);
+      if (e.key === 'Escape') window.location.href = 'index.html#projects';
+    });
+  </script>
+</body>
+</html>

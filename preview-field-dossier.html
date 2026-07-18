@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Dossier — Design Gate Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@400;500;600;700;800&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+    :root {
+      --paper:#EDEEE9; --panel:#F6F7F3; --rule:#C9CDC3;
+      --ink:#171A1E; --ink2:#50555C; --ink3:#83887F;
+      --accent:#FF5A1F; --spec-blue:#23425F;
+      --font-display:'Big Shoulders',sans-serif;
+      --font-body:'IBM Plex Sans',sans-serif;
+      --font-mono:'JetBrains Mono',monospace;
+    }
+    html { scroll-behavior:smooth; }
+    body {
+      background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.65;
+      background-image:
+        linear-gradient(var(--rule) 1px, transparent 1px),
+        linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+      background-size:48px 48px; background-position:-1px -1px;
+      background-attachment:fixed;
+      position:relative;
+    }
+    body::before {
+      content:''; position:fixed; inset:0; background:var(--paper); opacity:.72; z-index:-1;
+    }
+    .container { max-width:1160px; margin:0 auto; padding:0 clamp(1.5rem,5vw,3rem); }
+
+    /* GATE BANNER */
+    .gate-banner { background:var(--ink); color:var(--paper); padding:1rem clamp(1.5rem,5vw,3rem); font-family:var(--font-mono); font-size:.72rem; letter-spacing:.06em; line-height:1.6; }
+    .gate-banner strong { color:var(--accent); }
+
+    /* SEC LABEL / SPEC FIELD */
+    .spec-label { font-family:var(--font-mono); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase; color:var(--spec-blue); margin-bottom:.6rem; display:flex; align-items:center; gap:.5rem; }
+    .spec-label .slash { color:var(--rule); }
+    .sec-title { font-family:var(--font-display); font-weight:700; font-size:clamp(2.6rem,5.5vw,4.5rem); letter-spacing:.01em; line-height:1; color:var(--ink); text-transform:uppercase; }
+
+    /* HERO */
+    #hero { min-height:100vh; display:flex; align-items:center; padding:64px 0 60px; border-bottom:1px solid var(--rule); }
+    .hero-inner { display:grid; grid-template-columns:1fr auto; gap:3.5rem; align-items:center; }
+    .hero-tag { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:.6rem; margin-bottom:1.3rem; flex-wrap:wrap; }
+    .hero-tag .reloc { color:var(--ink2); font-size:.64rem; letter-spacing:.1em; }
+    @keyframes pulse-ring { 0% { transform:scale(1); opacity:.7; } 70% { transform:scale(2.4); opacity:0; } 100% { transform:scale(2.4); opacity:0; } }
+    .status-dot { display:inline-flex; align-items:center; justify-content:center; width:8px; height:8px; flex-shrink:0; position:relative; }
+    .status-dot::before { content:''; position:absolute; width:8px; height:8px; border-radius:50%; background:var(--accent); animation:pulse-ring 2s ease-out infinite; }
+    .status-dot::after { content:''; width:8px; height:8px; border-radius:50%; background:var(--accent); position:relative; z-index:1; }
+    .hero-name { font-family:var(--font-display); font-weight:800; font-size:clamp(3.6rem,9vw,8.5rem); letter-spacing:0; line-height:.9; color:var(--ink); text-transform:uppercase; }
+    .hero-name span { color:var(--accent); }
+    .hero-role { font-size:1rem; color:var(--ink2); margin-top:1.4rem; max-width:500px; font-weight:300; line-height:1.75; }
+    .hero-cycling-wrap { display:flex; align-items:center; gap:.75rem; margin:.9rem 0 0; height:2.6rem; overflow:hidden; }
+    .hero-cycling-prefix { font-family:var(--font-mono); font-size:.72rem; letter-spacing:.15em; text-transform:uppercase; color:var(--ink3); white-space:nowrap; }
+    .hero-cycling-track { position:relative; overflow:hidden; height:2.6rem; min-width:360px; }
+    .hero-cycling-item { font-family:var(--font-display); font-weight:600; font-size:1.9rem; letter-spacing:.01em; color:var(--accent); line-height:2.6rem; white-space:nowrap; position:absolute; top:0; left:0; opacity:0; text-transform:uppercase; }
+    .hero-cycling-item:nth-child(1) { animation:cycleRole 6.6s 0s infinite; }
+    .hero-cycling-item:nth-child(2) { animation:cycleRole 6.6s 2.2s infinite; }
+    .hero-cycling-item:nth-child(3) { animation:cycleRole 6.6s 4.4s infinite; }
+    @keyframes cycleRole { 0% { opacity:0; transform:translateY(20px);} 8% { opacity:1; transform:translateY(0);} 28% { opacity:1; transform:translateY(0);} 36% { opacity:0; transform:translateY(-20px);} 100% { opacity:0; transform:translateY(20px);} }
+    .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; margin-top:2.2rem; }
+    .btn-primary { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.8rem; background:var(--accent); color:var(--paper); font-family:var(--font-mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; border-radius:3px; text-decoration:none; transition:opacity .2s, transform .15s; }
+    .btn-primary:hover { opacity:.85; transform:translateY(-2px); }
+    .btn-outline { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.8rem; border:1px solid var(--ink); color:var(--ink); font-family:var(--font-mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; border-radius:3px; text-decoration:none; transition:border-color .2s, color .2s; }
+    .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
+    .route-strip { display:flex; align-items:center; gap:.5rem; margin-top:2.4rem; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; color:var(--ink2); flex-wrap:wrap; }
+    .route-strip .stop { color:var(--ink); }
+    .route-strip .dot { color:var(--accent); font-weight:700; }
+    .hero-stats { display:flex; flex-direction:column; gap:0; border:1px solid var(--rule); border-radius:4px; background:var(--panel); min-width:200px; }
+    .stat-row { display:flex; align-items:baseline; justify-content:space-between; gap:1.5rem; padding:1rem 1.4rem; border-bottom:1px solid var(--rule); }
+    .stat-row:last-child { border-bottom:none; }
+    .stat-num { font-family:var(--font-display); font-weight:700; font-size:1.7rem; color:var(--accent); line-height:1; }
+    .stat-label { font-family:var(--font-mono); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink2); text-align:right; }
+
+    /* DEPLOYMENTS / LEDGER */
+    #deployments { padding:100px 0; }
+    .ledger { margin-top:3rem; position:relative; padding-left:2.5rem; }
+    .ledger::before { content:''; position:absolute; left:6px; top:8px; bottom:0; width:2px; background:var(--rule); }
+    .ledger-entry { position:relative; padding-bottom:2rem; }
+    .ledger-node { position:absolute; left:-2.5rem; top:6px; width:14px; height:14px; border-radius:50%; background:var(--accent); border:3px solid var(--paper); box-shadow:0 0 0 1px var(--accent); }
+    .ledger-meta { font-family:var(--font-mono); font-size:.7rem; letter-spacing:.08em; color:var(--spec-blue); margin-bottom:.5rem; text-transform:uppercase; }
+    .ledger-panel { background:var(--panel); border:1px solid var(--rule); border-radius:6px; padding:2rem 2.2rem; position:relative; }
+    .ledger-header { font-family:var(--font-display); font-weight:700; font-size:1.7rem; letter-spacing:.01em; color:var(--ink); text-transform:uppercase; margin-bottom:.3rem; }
+    .ledger-header .via { color:var(--ink2); font-weight:400; }
+    .ledger-role { font-family:var(--font-mono); font-size:.72rem; color:var(--ink2); letter-spacing:.05em; margin-bottom:1.4rem; }
+    .ledger-bullets { list-style:none; display:flex; flex-direction:column; gap:.9rem; margin-bottom:1rem; }
+    .ledger-bullets li { display:grid; grid-template-columns:1rem 1fr; gap:.6rem; font-size:.9rem; color:var(--ink2); line-height:1.7; }
+    .ledger-bullets li::before { content:'▹'; color:var(--accent); }
+    .ledger-bullets li strong { color:var(--ink); font-weight:600; }
+    .ledger-room { font-family:var(--font-mono); font-size:.72rem; color:var(--spec-blue); letter-spacing:.03em; margin-top:1rem; }
+    .ledger-room strong { color:var(--ink); }
+    .stamp { position:absolute; top:1.6rem; right:1.8rem; font-family:var(--font-display); font-weight:700; font-size:1.05rem; letter-spacing:.08em; color:var(--accent); border:2px solid var(--accent); border-radius:4px; padding:.3rem .7rem; transform:rotate(-6deg); text-transform:uppercase; }
+
+    /* CHIP EXAMPLE */
+    .style-ref { margin-top:4rem; padding-top:3rem; border-top:1px solid var(--rule); }
+    .style-ref-row { display:flex; align-items:center; gap:1.5rem; margin-top:1.2rem; flex-wrap:wrap; }
+    .mono-chip { display:inline-flex; align-items:center; padding:.5rem 1.1rem; border:1px solid var(--ink); border-radius:100px; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.08em; color:var(--ink); background:transparent; }
+
+    /* PHOTO FRAME EXAMPLE */
+    .fig-frame { display:inline-block; border:1px solid var(--ink); padding:6px; background:var(--panel); }
+    .fig-frame img { display:block; width:260px; height:auto; }
+    .fig-caption { font-family:var(--font-mono); font-size:.64rem; letter-spacing:.08em; color:var(--ink2); margin-top:.6rem; text-transform:uppercase; }
+
+    @media(max-width:900px) {
+      .hero-inner { grid-template-columns:1fr; }
+      .hero-stats { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gate-banner">
+    PREVIEW ONLY — this file is not linked from the live site. It shows the <strong>Field Dossier</strong> direction (plan §5.1) applied to the hero and one Deployment Ledger entry. If you approve this direction, the next pass converts the whole site to these tokens; if not, tell me what to change here first.
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div>
+          <div class="hero-tag">
+            <span class="status-dot"></span>
+            FORWARD DEPLOYED SINCE 2020
+            <span class="reloc">· open to relocation anywhere in the USA</span>
+          </div>
+          <h1 class="hero-name">NAISHAL<br/><span>SHAH</span></h1>
+          <div class="hero-cycling-wrap">
+            <span class="hero-cycling-prefix">I'm a</span>
+            <div class="hero-cycling-track">
+              <span class="hero-cycling-item">Forward Deployed Engineer</span>
+              <span class="hero-cycling-item">Data Scientist</span>
+              <span class="hero-cycling-item">Data Engineer</span>
+            </div>
+          </div>
+          <p class="hero-role">
+            Five years embedded in client teams at Citibank, Visa, and CPP Investments. I scope with stakeholders, build the pipeline, ship the model, and stay until it runs in production.
+          </p>
+          <div class="hero-btns">
+            <a href="#deployments" class="btn-primary">See My Work</a>
+            <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" class="btn-outline">LinkedIn</a>
+            <a href="https://github.com/mrnaishal" target="_blank" class="btn-outline">GitHub</a>
+          </div>
+          <div class="route-strip">
+            <span class="stop">MUMBAI</span><span class="dot">→</span>
+            <span class="stop">PUNE</span><span class="dot">→</span>
+            <span class="stop">CHICAGO</span><span class="dot">→</span>
+            <span class="stop">BLOOMINGTON</span><span class="dot">→</span>
+            <span class="stop">INDIANAPOLIS</span>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-row"><span class="stat-num">10M</span><span class="stat-label">Msgs/Day<br/>Migrated</span></div>
+          <div class="stat-row"><span class="stat-num">194</span><span class="stat-label">Countries of<br/>WHO Data</span></div>
+          <div class="stat-row"><span class="stat-num">500K+</span><span class="stat-label">Events/Day<br/>Streamed</span></div>
+          <div class="stat-row"><span class="stat-num">$150K</span><span class="stat-label">Per Year<br/>Saved</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEPLOYMENTS (one ledger entry) -->
+  <section id="deployments">
+    <div class="container">
+      <div class="spec-label">SEC 04 <span class="slash">/</span> DEPLOYMENTS <span class="slash">/</span> 2020–2026</div>
+      <h2 class="sec-title">DEPLOYMENTS</h2>
+
+      <div class="ledger">
+        <div class="ledger-entry">
+          <div class="ledger-node"></div>
+          <div class="ledger-meta">JUL 2020 – OCT 2023 · MUMBAI, INDIA</div>
+          <div class="ledger-panel">
+            <span class="stamp">Client Award</span>
+            <div class="ledger-header">Deployed to: Citibank N.A. <span class="via">· via LTIMindtree</span></div>
+            <div class="ledger-role">Sr. Data Engineer (Jan 2022 – Oct 2023)</div>
+            <ul class="ledger-bullets">
+              <li>Led a 4-engineer team through the SWIFT MT to ISO 20022 (CBPR+) migration in 6 weeks, re-architecting parsing and schemas to cut ingestion of 10M daily messages from 3 hrs to 15 mins. Earned a client award.</li>
+              <li>Created an XGBoost alert-scoring model on AML detection scenarios, A/B tested against existing scenario logic: false positives down 18%, detection rate up 25%.</li>
+              <li>Translated client BRDs/FRDs into technical specs and data models for cash, wire, and MI pipelines, aligning schemas with regulatory requirements and reporting SLAs.</li>
+            </ul>
+            <div class="ledger-role" style="margin-bottom:.9rem;">Data Engineer (Jul 2020 – Jan 2022)</div>
+            <ul class="ledger-bullets">
+              <li>Re-platformed Citi's LATAM compliance warehouse from legacy mainframe to Hadoop/PySpark across 15 countries, absorbing 6X data growth and halving report retrieval times, with a zero-discrepancy production cutover.</li>
+            </ul>
+            <div class="ledger-room"><strong>In the room:</strong> Citi compliance and AML stakeholders across NAM and LATAM.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="style-ref">
+        <div class="spec-label">STYLE REFERENCE <span class="slash">/</span> CHIPS &amp; PHOTO FRAMES</div>
+        <div class="style-ref-row">
+          <span class="mono-chip">LANGGRAPH</span>
+          <span class="mono-chip">SPARQL</span>
+          <span class="mono-chip">XGBOOST</span>
+        </div>
+        <div class="style-ref-row">
+          <div>
+            <div class="fig-frame">
+              <img src="images/ncaa/hero.webp" alt="Naishal Shah holding the NCAA championship trophy and check" />
+            </div>
+            <div class="fig-caption">FIG 01 / NCAA FINAL FOUR / APR 2026</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

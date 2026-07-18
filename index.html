@@ -129,17 +129,28 @@
 
     /* WINS */
     #wins { padding:100px 0; border-top:1px solid var(--border); }
-    .wins-grid { display:grid; grid-template-columns:1fr 1.4fr; gap:2.5rem; margin-top:3rem; align-items:stretch; }
+    .wins-slider { margin-top:3rem; }
+    .wins-slide { display:none; grid-template-columns:1fr 1.4fr; gap:2.5rem; align-items:stretch; }
+    .wins-slide.active { display:grid; }
     .wins-photo { position:relative; border-radius:12px; overflow:hidden; border:1px solid var(--border); min-height:320px; background:var(--surface2); }
     .wins-photo img { width:100%; height:100%; object-fit:cover; display:block; }
-    .wins-photo-cap { position:absolute; left:0; right:0; bottom:0; padding:.8rem 1rem; background:linear-gradient(to top, rgba(7,7,13,.92), transparent); font-family:var(--font-mono); font-size:.6rem; letter-spacing:.06em; color:var(--muted2); }
-    .wins-cards-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; }
-    .win-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.5rem; transition:border-color .25s; text-decoration:none; display:block; }
-    .win-card:hover { border-color:rgba(255,106,26,.35); }
-    .win-badge { font-family:var(--font-mono); font-size:.6rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:.6rem; display:block; }
-    .win-title { font-family:var(--font-display); font-size:1.15rem; letter-spacing:.03em; color:var(--text); margin-bottom:.55rem; line-height:1.2; }
-    .win-desc { font-size:.83rem; color:var(--muted2); font-weight:300; line-height:1.6; }
-    .win-date { font-family:var(--font-mono); font-size:.6rem; color:var(--muted); letter-spacing:.08em; margin-top:.8rem; display:block; }
+    .win-stamp-panel { position:relative; border-radius:12px; border:1px solid var(--border); min-height:320px; background:var(--surface2); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.9rem; }
+    .win-stamp { font-family:var(--font-display); font-size:2rem; letter-spacing:.08em; color:var(--accent); border:3px solid var(--accent); border-radius:8px; padding:.6rem 1.4rem; transform:rotate(-7deg); text-transform:uppercase; }
+    .win-stamp-sub { font-family:var(--font-mono); font-size:.65rem; color:var(--muted); letter-spacing:.1em; }
+    .win-slide-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:2rem; display:flex; flex-direction:column; justify-content:center; text-decoration:none; transition:border-color .25s; }
+    .win-slide-card:hover { border-color:rgba(255,106,26,.35); }
+    .win-slide-link { display:inline-flex; align-items:center; gap:.4rem; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin-top:1.2rem; transition:color .2s; }
+    .win-slide-card:hover .win-slide-link { color:var(--accent); }
+    .win-badge { font-family:var(--font-mono); font-size:.65rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); margin-bottom:.8rem; display:block; }
+    .win-title { font-family:var(--font-display); font-size:1.9rem; letter-spacing:.04em; color:var(--text); margin-bottom:.7rem; line-height:1.15; }
+    .win-desc { font-size:.92rem; color:var(--muted2); font-weight:300; line-height:1.7; }
+    .win-date { font-family:var(--font-mono); font-size:.65rem; color:var(--muted); letter-spacing:.08em; margin-top:1rem; display:block; }
+    .wins-nav { display:flex; align-items:center; justify-content:center; gap:1.5rem; margin-top:2rem; }
+    .wins-nav-btn { width:40px; height:40px; border-radius:50%; border:1px solid var(--border); background:var(--surface); color:var(--muted2); font-size:1rem; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:border-color .2s,color .2s; }
+    .wins-nav-btn:hover { border-color:var(--accent); color:var(--accent); }
+    .wins-dots { display:flex; gap:.55rem; }
+    .wins-dot { width:8px; height:8px; border-radius:50%; background:var(--border); border:none; padding:0; cursor:pointer; transition:background .2s; }
+    .wins-dot.active { background:var(--accent); }
 
     /* PROJECTS */
     #projects { padding:120px 0; border-top:1px solid var(--border); }
@@ -196,8 +207,11 @@
     /* RESEARCH */
     #research { padding:100px 0; border-top:1px solid var(--border); }
     .research-list { display:flex; flex-direction:column; gap:1.5rem; margin-top:3rem; }
-    .research-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.8rem 2rem; transition:border-color .25s; }
+    .research-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:1.8rem 2rem; transition:border-color .25s; display:flex; gap:1.8rem; align-items:flex-start; }
     .research-card:hover { border-color:rgba(255,106,26,.25); }
+    .research-photo { width:190px; flex-shrink:0; border-radius:8px; overflow:hidden; border:1px solid var(--border); aspect-ratio:4/3; }
+    .research-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .research-body { flex:1; min-width:0; }
     .research-type { font-family:var(--font-mono); font-size:.65rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:.6rem; }
     .research-title { font-family:var(--font-display); font-size:1.5rem; letter-spacing:.03em; color:var(--text); line-height:1.25; margin-bottom:.4rem; }
     .research-meta { font-family:var(--font-mono); font-size:.68rem; color:var(--muted); letter-spacing:.05em; margin-bottom:.9rem; }
@@ -308,10 +322,13 @@
     ::-webkit-scrollbar-thumb { background:var(--border); border-radius:10px; }
 
     @media(max-width:900px){
-      .hero-inner,.about-grid,.exp-grid,.contact-inner,.personal-grid,.wins-grid { grid-template-columns:1fr; }
+      .hero-inner,.about-grid,.exp-grid,.contact-inner,.personal-grid { grid-template-columns:1fr; }
+      .wins-slide.active { grid-template-columns:1fr; }
+      .research-card { flex-direction:column; }
+      .research-photo { width:100%; aspect-ratio:16/9; }
       .hero-stats { flex-direction:row; min-width:unset; padding:1.4rem; }
       .stat-divider { width:1px; height:auto; }
-      .projects-grid,.edu-grid,.certs-grid,.wins-cards-grid { grid-template-columns:1fr; }
+      .projects-grid,.edu-grid,.certs-grid { grid-template-columns:1fr; }
       .nav-links { display:none; }
       .exp-tabs { flex-direction:row; flex-wrap:wrap; position:static; }
       .exp-tab { border-left:none; border-bottom:2px solid var(--border); padding:.5rem .7rem; border-radius:6px 6px 0 0; }
@@ -328,6 +345,7 @@
   <a class="nav-logo" href="#hero">NS</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
+    <li><a href="#wins">Wins</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Stack</a></li>
@@ -431,38 +449,85 @@
 </section>
 
 <!-- WINS -->
+<script>
+var currentWinSlide = 0;
+function switchWinSlide(i) {
+  var slides = document.querySelectorAll('.wins-slide');
+  var dots = document.querySelectorAll('.wins-dot');
+  var idx = ((i % slides.length) + slides.length) % slides.length;
+  for (var j=0;j<slides.length;j++) slides[j].classList.remove('active');
+  for (var j=0;j<dots.length;j++) dots[j].classList.remove('active');
+  slides[idx].classList.add('active');
+  dots[idx].classList.add('active');
+  currentWinSlide = idx;
+}
+</script>
 <section id="wins">
   <div class="container">
     <div class="sec-label reveal">— Field Record</div>
     <h2 class="sec-title reveal reveal-delay-1">WINS</h2>
-    <div class="wins-grid">
-      <div class="wins-photo reveal reveal-delay-1">
-        <img src="images/ncaa/hero.webp" alt="Naishal Shah holding the championship trophy and $2,500 check at the NCAA Men's Final Four Analytics Challenge" width="1000" height="1333" loading="lazy" />
-        <div class="wins-photo-cap">NCAA Men's Final Four Analytics Challenge · Indianapolis · Apr 2026</div>
-      </div>
-      <div class="wins-cards-grid reveal reveal-delay-2">
-        <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_marchmadness-finalfour-datascience-activity-7450679162819993600-JsXN" target="_blank" class="win-card">
+    <div class="wins-slider reveal reveal-delay-2">
+
+      <div class="wins-slide active">
+        <div class="wins-photo">
+          <img src="images/ncaa/hero.webp" alt="Naishal Shah holding the championship trophy and $2,500 check at the NCAA Men's Final Four Analytics Challenge" width="1000" height="1333" loading="lazy" />
+        </div>
+        <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_marchmadness-finalfour-datascience-activity-7450679162819993600-JsXN" target="_blank" class="win-slide-card">
           <span class="win-badge">1st Place · Graduate Division</span>
           <div class="win-title">NCAA Final Four Analytics Challenge 2026</div>
           <p class="win-desc">200 teams, 23 universities, 800+ students. Presented live to NCAA business judges in Indianapolis.</p>
           <span class="win-date">April 2026</span>
+          <span class="win-slide-link">View LinkedIn Post ↗</span>
         </a>
-        <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_nsbe-nsbe2026-baltimore-activity-7442729301243842560-4fzN" target="_blank" class="win-card">
+      </div>
+
+      <div class="wins-slide">
+        <div class="wins-photo">
+          <img src="images/nsbe/group.webp" alt="Naishal Shah with the CareRelay team at the Microsoft Agent-a-thon, NSBE 2026" width="1200" height="900" loading="lazy" />
+        </div>
+        <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_nsbe-nsbe2026-baltimore-activity-7442729301243842560-4fzN" target="_blank" class="win-slide-card">
           <span class="win-badge">2nd Place</span>
           <div class="win-title">Microsoft Agent-a-thon, NSBE 2026</div>
           <p class="win-desc">Built CareRelay in a 1-hour sprint: clinical handovers cut from 45 minutes to under 30 seconds.</p>
+          <span class="win-slide-link">View LinkedIn Post ↗</span>
         </a>
-        <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_msld2026-nlp-ai-activity-7470759725706706944-ZGJ6" target="_blank" class="win-card">
+      </div>
+
+      <div class="wins-slide">
+        <div class="wins-photo">
+          <img src="images/msld/group.webp" alt="Naishal Shah and the AI and NLP Lab team at MSLD 2026" width="900" height="711" loading="lazy" />
+        </div>
+        <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_msld2026-nlp-ai-activity-7470759725706706944-ZGJ6" target="_blank" class="win-slide-card">
           <span class="win-badge">Speaker</span>
           <div class="win-title">MSLD 2026, UIUC</div>
           <p class="win-desc">First-author poster: LLM OntologyRAG, extending a food agent with a description logic knowledge graph.</p>
+          <span class="win-slide-link">View LinkedIn Post ↗</span>
         </a>
-        <div class="win-card">
+      </div>
+
+      <div class="wins-slide">
+        <div class="win-stamp-panel">
+          <div class="win-stamp">Client Award</div>
+          <div class="win-stamp-sub">CITIBANK N.A. · 2023</div>
+        </div>
+        <div class="win-slide-card">
           <span class="win-badge">Client Award</span>
           <div class="win-title">Citibank N.A.</div>
           <p class="win-desc">SWIFT MT to ISO 20022 migration delivered in 6 weeks by a 4-engineer team I led.</p>
         </div>
       </div>
+
+      <div class="wins-nav">
+        <button class="wins-nav-btn" onclick="switchWinSlide(currentWinSlide-1)" aria-label="Previous win">←</button>
+        <div class="wins-dots">
+          <button class="wins-dot active" onclick="switchWinSlide(0)" aria-label="Show win 1"></button>
+          <button class="wins-dot" onclick="switchWinSlide(1)" aria-label="Show win 2"></button>
+          <button class="wins-dot" onclick="switchWinSlide(2)" aria-label="Show win 3"></button>
+          <button class="wins-dot" onclick="switchWinSlide(3)" aria-label="Show win 4"></button>
+        </div>
+        <button class="wins-nav-btn" onclick="switchWinSlide(currentWinSlide+1)" aria-label="Next win">→</button>
+      </div>
+
     </div>
   </div>
 </section>
@@ -500,13 +565,17 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           View LinkedIn Post
         </a>
+        <a href="ncaa-dashboards.html" class="project-link-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          View Dashboard Gallery
+        </a>
       </div>
 
       <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_nsbe-nsbe2026-baltimore-activity-7442729301243842560-4fzN" target="_blank" class="project-card reveal reveal-delay-2">
         <span class="project-num">02</span>
         <span class="project-badge badge-research">2nd Place</span>
         <h3 class="project-title">CARERELAY</h3>
-        <p class="project-desc">Copilot Studio multi-agent assistant that automates clinical handovers inside Microsoft Teams. A nurse asks for a handover; agents pull vitals, medications, and pending tasks and deliver a structured note to the incoming nurse. Built and deployed in a 1-hour hackathon sprint at NSBE 2026.</p>
+        <p class="project-desc">Clinical handovers are where patient-safety errors creep in: a nurse relays vitals, medications, and pending tasks from memory, under time pressure, between shifts. CareRelay is a Copilot Studio multi-agent assistant that removes the memory step — a nurse asks for a handover inside Microsoft Teams, and agents pull vitals, medications, and pending tasks straight from source systems and hand back a structured note the incoming nurse can act on immediately. Built and deployed solo, start to finish, in a live 1-hour build sprint at NSBE 2026 in Baltimore, judged against every other team building on the same brief.</p>
         <div class="project-tags">
           <span class="tag">Copilot Studio</span><span class="tag">Multi-Agent</span><span class="tag">Microsoft Teams</span><span class="tag">Agentic AI</span>
         </div>
@@ -541,6 +610,10 @@
         <a href="https://www.linkedin.com/posts/shruthi-nagappan-749029191_powerbi-publichealth-womenshealth-ugcPost-7459654186780004352-dokU/" target="_blank" class="project-link-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           View LinkedIn Post
+        </a>
+        <a href="dove-dashboards.html" class="project-link-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><rect x="3" y="3" width="18" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          View Dashboard Gallery
         </a>
       </div>
 
@@ -652,14 +725,14 @@ function switchTab(el) {
           <div class="exp-logo"><img src="logos/ccc.jpg" alt="CCC Intelligent Solutions" style="width:24px;height:24px;object-fit:contain;border-radius:4px;" /></div>
           <div>
             <span class="tab-company">CCC Intelligent Solutions</span>
-            <span class="tab-period">May – Aug 2025</span>
+            <span class="tab-period">May 2025 – Aug 2025</span>
           </div>
         </div>
         <div class="exp-tab" data-panel="exl" onclick="switchTab(this)">
           <div class="exp-logo"><img src="logos/exl.jpg" alt="EXL" style="width:24px;height:24px;object-fit:contain;border-radius:4px;" /></div>
           <div>
             <span class="tab-company">EXL</span>
-            <span class="tab-period">Feb – Aug 2024</span>
+            <span class="tab-period">Feb 2024 – Aug 2024</span>
           </div>
         </div>
         <div class="exp-tab" data-panel="tres" onclick="switchTab(this)">
@@ -699,7 +772,7 @@ function switchTab(el) {
           <div class="exp-meta">
             <span>CCC Intelligent Solutions</span><span class="sep">·</span>
             <span>Chicago, USA</span><span class="sep">·</span>
-            <span>May – Aug 2025</span>
+            <span>May 2025 – Aug 2025</span>
           </div>
           <ul class="exp-bullets">
             <li>Built a time-series forecasting pipeline for OEM shops to quantify YoY growth and inflection points — surfaced key drivers and delivered Tableau planning dashboards with logging and DQ checks, improving forecast-driven decisions by 25%.</li>
@@ -713,7 +786,7 @@ function switchTab(el) {
           <div class="exp-meta">
             <span>EXL · Client: Visa Inc.</span><span class="sep">·</span>
             <span>Pune, India</span><span class="sep">·</span>
-            <span>Feb – Aug 2024</span>
+            <span>Feb 2024 – Aug 2024</span>
           </div>
           <ul class="exp-bullets">
             <li>Accelerated fraud and settlement data processing by 25% using PySpark and Hive, significantly improving reporting timeliness for North America and EMEA regions.</li>
@@ -762,21 +835,31 @@ function switchTab(el) {
     <h2 class="sec-title reveal reveal-delay-1">RESEARCH &amp; TALKS</h2>
     <div class="research-list">
       <div class="research-card reveal reveal-delay-1">
-        <div class="research-type">Poster · MSLD 2026 · University of Illinois Urbana-Champaign</div>
-        <h3 class="research-title">LLM OntologyRAG: Extending a Food-Agent with a Description Logic Knowledge Graph</h3>
-        <div class="research-meta">AI and NLP Lab, IU Bloomington · advised by Prof. Damir Cavar</div>
-        <p class="research-desc">Standard text RAG retrieves flat text that can't support logical reasoning. We stream 3.4 GB of USDA data into a 42.8M-triple knowledge graph and benchmark three grounding strategies; executed SPARQL drives hallucination to zero, and the real finding is the speed vs grounding vs reasoning tradeoff a production router should exploit.</p>
-        <div class="research-links">
-          <a href="docs/LLM-OntologyRAG-MSLD-2026-Poster.pdf" target="_blank" class="project-link-row">Poster PDF ↗</a>
-          <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_msld2026-nlp-ai-activity-7470759725706706944-ZGJ6" target="_blank" class="project-link-row">LinkedIn Post ↗</a>
+        <div class="research-photo">
+          <img src="images/msld/solo.webp" alt="Naishal Shah presenting the LLM OntologyRAG poster at MSLD 2026" width="900" height="669" loading="lazy" />
+        </div>
+        <div class="research-body">
+          <div class="research-type">Poster · MSLD 2026 · University of Illinois Urbana-Champaign</div>
+          <h3 class="research-title">LLM OntologyRAG: Extending a Food-Agent with a Description Logic Knowledge Graph</h3>
+          <div class="research-meta">AI and NLP Lab, IU Bloomington · advised by Prof. Damir Cavar</div>
+          <p class="research-desc">Standard text RAG retrieves flat text that can't support logical reasoning. We stream 3.4 GB of USDA data into a 42.8M-triple knowledge graph and benchmark three grounding strategies; executed SPARQL drives hallucination to zero, and the real finding is the speed vs grounding vs reasoning tradeoff a production router should exploit.</p>
+          <div class="research-links">
+            <a href="docs/LLM-OntologyRAG-MSLD-2026-Poster.pdf" target="_blank" class="project-link-row">Poster PDF ↗</a>
+            <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_msld2026-nlp-ai-activity-7470759725706706944-ZGJ6" target="_blank" class="project-link-row">LinkedIn Post ↗</a>
+          </div>
         </div>
       </div>
       <div class="research-card reveal reveal-delay-2">
-        <div class="research-type">Rural Engagement Project · AI and NLP Lab, IU Bloomington</div>
-        <h3 class="research-title">Dove Recovery House Site Selection Analysis</h3>
-        <p class="research-desc">Statewide analysis of substance use, treatment access, and economic stress to recommend where a women's recovery nonprofit should build next.</p>
-        <div class="research-links">
-          <a href="https://scholarworks.iu.edu/dspace/items/773b9a7e-6eb4-4e66-bde0-b0d925c1d697" target="_blank" class="project-link-row">IU ScholarWorks ↗</a>
+        <div class="research-photo">
+          <img src="images/dove/group.webp" alt="Naishal Shah and the Dove Recovery House project team" width="800" height="600" loading="lazy" />
+        </div>
+        <div class="research-body">
+          <div class="research-type">Rural Engagement Project · AI and NLP Lab, IU Bloomington</div>
+          <h3 class="research-title">Dove Recovery House Site Selection Analysis</h3>
+          <p class="research-desc">Statewide analysis of substance use, treatment access, and economic stress to recommend where a women's recovery nonprofit should build next.</p>
+          <div class="research-links">
+            <a href="https://scholarworks.iu.edu/dspace/items/773b9a7e-6eb4-4e66-bde0-b0d925c1d697" target="_blank" class="project-link-row">IU ScholarWorks ↗</a>
+          </div>
         </div>
       </div>
     </div>
