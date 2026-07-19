@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Naishal Shah — Forward Deployed Data & AI Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <meta name="description" content="Data and AI engineer with 5+ years embedded in client teams at Citi, Visa, and CPP Investments. Agentic AI, knowledge graphs, production pipelines. 1st place, NCAA Final Four Analytics Challenge 2026." />
   <meta property="og:title" content="Naishal Shah — Forward Deployed Data & AI Engineer" />
   <meta property="og:description" content="Data and AI engineer with 5+ years embedded in client teams at Citi, Visa, and CPP Investments. Agentic AI, knowledge graphs, production pipelines. 1st place, NCAA Final Four Analytics Challenge 2026." />
@@ -93,20 +94,20 @@
     .btn-primary:hover { opacity:.85; transform:translateY(-2px); }
     .btn-outline { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.8rem; border:1px solid var(--text); color:var(--text); font-family:var(--font-mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; border-radius:3px; text-decoration:none; transition:border-color .2s,color .2s; }
     .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
-    .route-strip { display:flex; align-items:center; gap:.5rem; margin-top:2.4rem; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.1em; color:var(--muted); flex-wrap:wrap; }
-    .route-strip .stop { color:var(--text); }
-    .route-strip .arrow { color:var(--accent); font-weight:700; }
-    .hero-stats { display:flex; flex-direction:column; border:1px solid var(--border); border-radius:4px; background:var(--surface); min-width:210px; }
-    .stat-row { display:flex; align-items:baseline; justify-content:space-between; gap:1.5rem; padding:1rem 1.4rem; border-bottom:1px solid var(--border); }
+    .hero-stats { display:flex; flex-direction:column; border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:2px; background:var(--surface); min-width:250px; }
+    .hero-stats-label { font-family:var(--font-mono); font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent2); padding:.85rem 1.3rem .7rem; border-bottom:1px solid var(--border); }
+    .stat-row { display:flex; align-items:center; gap:1rem; padding:1.05rem 1.3rem; border-bottom:1px solid var(--border); transition:background .2s; }
+    .stat-row:hover { background:var(--surface2); }
     .stat-row:last-child { border-bottom:none; }
-    .stat-num { font-family:var(--font-display); font-weight:700; font-size:1.8rem; color:var(--accent); line-height:1;
+    .stat-idx { font-family:var(--font-mono); font-size:.62rem; color:var(--border); min-width:16px; }
+    .stat-num { font-family:var(--font-display); font-weight:800; font-size:2.1rem; color:var(--accent); line-height:1; min-width:82px;
       animation: statPop .5s cubic-bezier(.22,1,.36,1) both; }
     @keyframes statPop { from{opacity:0;transform:scale(.7);} to{opacity:1;transform:none;} }
-    .stat-row:nth-child(1) .stat-num{animation-delay:.3s;}
-    .stat-row:nth-child(2) .stat-num{animation-delay:.45s;}
-    .stat-row:nth-child(3) .stat-num{animation-delay:.6s;}
-    .stat-row:nth-child(4) .stat-num{animation-delay:.75s;}
-    .stat-label { font-family:var(--font-mono); font-size:.6rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2); text-align:right; }
+    .stat-row:nth-child(2) .stat-num{animation-delay:.3s;}
+    .stat-row:nth-child(3) .stat-num{animation-delay:.45s;}
+    .stat-row:nth-child(4) .stat-num{animation-delay:.6s;}
+    .stat-row:nth-child(5) .stat-num{animation-delay:.75s;}
+    .stat-label { font-family:var(--font-mono); font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:right; margin-left:auto; }
 
     /* ABOUT */
     #about { padding:120px 0; border-top:1px solid var(--border); }
@@ -127,7 +128,7 @@
     .win-record { position:relative; background:var(--surface); border:1px solid var(--border); border-radius:4px; text-decoration:none; display:flex; flex-direction:column; transition:border-color .2s,transform .2s; overflow:visible; }
     .win-record:hover { border-color:var(--accent); transform:translateY(-3px); }
     .win-photo-frame { position:relative; aspect-ratio:4/3; overflow:hidden; border-bottom:1px solid var(--border); background:var(--surface2); }
-    .win-photo-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    .win-photo-frame img { width:100%; height:100%; object-fit:contain; display:block; }
     .win-record-stamp { position:absolute; bottom:-14px; right:16px; background:var(--surface); font-family:var(--font-display); font-weight:700; font-size:.92rem; letter-spacing:.05em; color:var(--accent); border:2px solid var(--accent); border-radius:3px; padding:.28rem .6rem; transform:rotate(-6deg); text-transform:uppercase; box-shadow:0 2px 5px rgba(23,26,30,.12); }
     .win-record-cap { font-family:var(--font-mono); font-size:.6rem; letter-spacing:.08em; color:var(--muted2); text-transform:uppercase; padding:.9rem 1.5rem 0; }
     .win-record-title { font-family:var(--font-display); font-weight:700; font-size:1.3rem; color:var(--text); margin:.3rem 1.5rem .6rem; line-height:1.15; text-transform:uppercase; }
@@ -141,7 +142,7 @@
     .projects-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:3rem; flex-wrap:wrap; gap:1rem; }
     .projects-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
     .project-card { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:2rem; position:relative; overflow:hidden; transition:border-color .25s,transform .25s; text-decoration:none; display:block; }
-    .project-card::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at top left,rgba(255,90,31,.06),transparent 60%); opacity:0; transition:opacity .3s; }
+    .project-card::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse at top left,rgba(255,90,31,.06),transparent 60%); opacity:0; transition:opacity .3s; pointer-events:none; }
     .project-card:hover { border-color:var(--accent); transform:translateY(-4px); }
     .project-card:hover::before { opacity:1; }
     .project-card.fun { border-color:rgba(35,66,95,.35); }
@@ -204,21 +205,12 @@
     .research-links { display:flex; gap:1.4rem; flex-wrap:wrap; }
     .research-links .project-link-row:hover { color:var(--accent); }
 
-    /* TECH TICKER */
+    /* TECH STACK */
     #skills { padding:120px 0; border-top:1px solid var(--border); }
-    .skills-intro { max-width:560px; margin:1.2rem 0 3.5rem; font-size:.95rem; color:var(--muted); font-weight:300; line-height:1.7; }
-    .ticker-wrap { margin-bottom:1.6rem; }
-    .ticker-label { font-family:var(--font-mono); font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; color:var(--muted2); margin-bottom:.75rem; padding:0 clamp(1.5rem,5vw,3rem); }
-    .ticker-track { position:relative; overflow:hidden; }
-    .ticker-track::before,.ticker-track::after { content:''; position:absolute; top:0; bottom:0; width:100px; z-index:2; pointer-events:none; }
-    .ticker-track::before { left:0; background:linear-gradient(to right,var(--bg),transparent); }
-    .ticker-track::after { right:0; background:linear-gradient(to left,var(--bg),transparent); }
-    .ticker-inner { display:flex; gap:.75rem; width:max-content; animation:tick 32s linear infinite; padding:4px 0; }
-    .ticker-inner:hover { animation-play-state:paused; }
-    .ticker-inner-rev { display:flex; gap:.75rem; width:max-content; animation:tick-rev 28s linear infinite; padding:4px 0; }
-    .ticker-inner-rev:hover { animation-play-state:paused; }
-    @keyframes tick     { from{transform:translateX(0)} to{transform:translateX(-33.333%)} }
-    @keyframes tick-rev { from{transform:translateX(-33.333%)} to{transform:translateX(0)} }
+    .skills-intro { max-width:560px; margin:1.2rem 0 3rem; font-size:.95rem; color:var(--muted); font-weight:300; line-height:1.7; }
+    .stack-groups { display:flex; flex-direction:column; gap:2.2rem; }
+    .stack-group-label { font-family:var(--font-mono); font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent2); padding-bottom:.7rem; border-bottom:1px solid var(--border); margin-bottom:1.1rem; }
+    .stack-chips { display:flex; flex-wrap:wrap; gap:.6rem; }
     .tech-chip { display:inline-flex; align-items:center; padding:.5rem 1.1rem; border:1px solid var(--border); border-radius:100px; background:var(--surface); font-family:var(--font-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted2); white-space:nowrap; transition:border-color .2s,color .2s; cursor:default; }
     .tech-chip:hover { border-color:var(--accent); color:var(--text); }
 
@@ -366,28 +358,26 @@
           <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" class="btn-outline">LinkedIn</a>
           <a href="https://github.com/mrnaishal" target="_blank" class="btn-outline">GitHub</a>
         </div>
-        <div class="route-strip reveal reveal-delay-3">
-          <span class="stop">MUMBAI</span><span class="arrow">→</span>
-          <span class="stop">PUNE</span><span class="arrow">→</span>
-          <span class="stop">CHICAGO</span><span class="arrow">→</span>
-          <span class="stop">BLOOMINGTON</span><span class="arrow">→</span>
-          <span class="stop">INDIANAPOLIS</span>
-        </div>
       </div>
       <div class="hero-stats">
+        <div class="hero-stats-label">Production Metrics</div>
         <div class="stat-row">
+          <span class="stat-idx">01</span>
           <span class="stat-num">10M</span>
           <span class="stat-label">Msgs/Day<br/>Migrated</span>
         </div>
         <div class="stat-row">
+          <span class="stat-idx">02</span>
           <span class="stat-num">194</span>
           <span class="stat-label">Countries of<br/>WHO Data</span>
         </div>
         <div class="stat-row">
+          <span class="stat-idx">03</span>
           <span class="stat-num">500K+</span>
           <span class="stat-label">Events/Day<br/>Streamed</span>
         </div>
         <div class="stat-row">
+          <span class="stat-idx">04</span>
           <span class="stat-num">$150K</span>
           <span class="stat-label">Per Year<br/>Saved</span>
         </div>
@@ -647,7 +637,6 @@
         <div class="ledger-node"></div>
         <div class="ledger-meta">SEP 2025 – MAY 2026 · INDIANA, USA</div>
         <div class="ledger-panel">
-          <span class="stamp">70% More Caught</span>
           <div class="ledger-header-row">
             <img class="ledger-logo" src="logos/ghip.jpg" alt="Global Health Impact" />
             <div class="ledger-header">Global Health Impact Project</div>
@@ -658,6 +647,7 @@
             <li>Shipped an XGBoost vaccine-efficacy forecasting pipeline to production with automated retraining on Airflow and CloudWatch monitoring, cutting manual intervention 30%.</li>
             <li>Standardized ingestion for disease burden, coverage, and efficacy datasets, reducing manual processing time 40%.</li>
           </ul>
+          <div class="ledger-room"><strong>In the room:</strong> Indiana University and WHO stakeholders.</div>
         </div>
       </div>
 
@@ -695,7 +685,7 @@
             <li>Optimized fraud and settlement ETL in production through query tuning, partitioning, and data-quality restructuring: report generation time down 70%, downstream fraud-detection recall up 30%.</li>
             <li>Consolidated per-region ETL into one monitored Python/Airflow framework on Delta Lake, saving $150K/year in duplicated maintenance and manual reruns.</li>
           </ul>
-          <div class="ledger-room"><strong>In the room:</strong> 7+ fraud-detection and compliance teams.</div>
+          <div class="ledger-room"><strong>In the room:</strong> 7+ fraud-detection and compliance teams, Global Risk MIS stakeholders.</div>
         </div>
       </div>
 
@@ -703,9 +693,8 @@
         <div class="ledger-node"></div>
         <div class="ledger-meta">OCT 2023 – FEB 2024 · PUNE, INDIA</div>
         <div class="ledger-panel">
-          <span class="stamp">35% Fewer Errors</span>
           <div class="ledger-header-row">
-            <img class="ledger-logo" src="logos/tresvista.jpg" alt="TresVista" />
+            <img class="ledger-logo" src="images/logos/cpp.webp" alt="CPP Investments" />
             <div class="ledger-header">Deployed to: CPP Investments <span class="via">· via TresVista Analytics</span></div>
           </div>
           <div class="ledger-role">Sr. Data Engineer</div>
@@ -793,37 +782,26 @@
     <div class="sec-label reveal">SEC 06 <span class="slash">/</span> TECH STACK</div>
     <h2 class="sec-title reveal reveal-delay-1">MY TOOLKIT</h2>
     <p class="skills-intro reveal reveal-delay-2">
-      The stuff I actually reach for day-to-day. Hover to pause the scroll, or just appreciate how many tools you accumulate over 5 years in this industry.
+      The stuff I actually reach for day-to-day, organized by where it sits in the stack.
     </p>
-  </div>
-
-  <div class="ticker-wrap">
-    <div class="ticker-label">Languages & Core</div>
-    <div class="ticker-track">
-      <div class="ticker-inner">
-        <span class="tech-chip">Python</span><span class="tech-chip">SQL</span><span class="tech-chip">Scala</span><span class="tech-chip">Pandas</span><span class="tech-chip">NumPy</span><span class="tech-chip">PySpark</span><span class="tech-chip">Matplotlib</span><span class="tech-chip">PostgreSQL</span><span class="tech-chip">Snowflake</span><span class="tech-chip">Hive</span><span class="tech-chip">Jupyter</span><span class="tech-chip">Git</span>
-        <span class="tech-chip">Python</span><span class="tech-chip">SQL</span><span class="tech-chip">Scala</span><span class="tech-chip">Pandas</span><span class="tech-chip">NumPy</span><span class="tech-chip">PySpark</span><span class="tech-chip">Matplotlib</span><span class="tech-chip">PostgreSQL</span><span class="tech-chip">Snowflake</span><span class="tech-chip">Hive</span><span class="tech-chip">Jupyter</span><span class="tech-chip">Git</span>
-        <span class="tech-chip">Python</span><span class="tech-chip">SQL</span><span class="tech-chip">Scala</span><span class="tech-chip">Pandas</span><span class="tech-chip">NumPy</span><span class="tech-chip">PySpark</span><span class="tech-chip">Matplotlib</span><span class="tech-chip">PostgreSQL</span><span class="tech-chip">Snowflake</span><span class="tech-chip">Hive</span><span class="tech-chip">Jupyter</span><span class="tech-chip">Git</span>
+    <div class="stack-groups">
+      <div class="stack-group reveal reveal-delay-1">
+        <div class="stack-group-label">Languages & Core</div>
+        <div class="stack-chips">
+          <span class="tech-chip">Python</span><span class="tech-chip">SQL</span><span class="tech-chip">Scala</span><span class="tech-chip">Pandas</span><span class="tech-chip">NumPy</span><span class="tech-chip">PySpark</span><span class="tech-chip">Matplotlib</span><span class="tech-chip">PostgreSQL</span><span class="tech-chip">Snowflake</span><span class="tech-chip">Hive</span><span class="tech-chip">Jupyter</span><span class="tech-chip">Git</span>
+        </div>
       </div>
-    </div>
-  </div>
-  <div class="ticker-wrap" style="margin-top:1rem">
-    <div class="ticker-label">ML / AI / Knowledge Graphs</div>
-    <div class="ticker-track">
-      <div class="ticker-inner-rev">
-        <span class="tech-chip">LangChain</span><span class="tech-chip">PyTorch</span><span class="tech-chip">TensorFlow</span><span class="tech-chip">XGBoost</span><span class="tech-chip">Scikit-learn</span><span class="tech-chip">OpenCV</span><span class="tech-chip">HuggingFace</span><span class="tech-chip">RAG</span><span class="tech-chip">Knowledge Graphs</span><span class="tech-chip">AG2</span><span class="tech-chip">LangGraph</span><span class="tech-chip">SPARQL</span><span class="tech-chip">Vector Embeddings</span><span class="tech-chip">NLTK</span><span class="tech-chip">ChromaDB</span><span class="tech-chip">Virtuoso</span><span class="tech-chip">Copilot Studio</span><span class="tech-chip">Claude Code</span><span class="tech-chip">LLM Evaluation</span>
-        <span class="tech-chip">LangChain</span><span class="tech-chip">PyTorch</span><span class="tech-chip">TensorFlow</span><span class="tech-chip">XGBoost</span><span class="tech-chip">Scikit-learn</span><span class="tech-chip">OpenCV</span><span class="tech-chip">HuggingFace</span><span class="tech-chip">RAG</span><span class="tech-chip">Knowledge Graphs</span><span class="tech-chip">AG2</span><span class="tech-chip">LangGraph</span><span class="tech-chip">SPARQL</span><span class="tech-chip">Vector Embeddings</span><span class="tech-chip">NLTK</span><span class="tech-chip">ChromaDB</span><span class="tech-chip">Virtuoso</span><span class="tech-chip">Copilot Studio</span><span class="tech-chip">Claude Code</span><span class="tech-chip">LLM Evaluation</span>
-        <span class="tech-chip">LangChain</span><span class="tech-chip">PyTorch</span><span class="tech-chip">TensorFlow</span><span class="tech-chip">XGBoost</span><span class="tech-chip">Scikit-learn</span><span class="tech-chip">OpenCV</span><span class="tech-chip">HuggingFace</span><span class="tech-chip">RAG</span><span class="tech-chip">Knowledge Graphs</span><span class="tech-chip">AG2</span><span class="tech-chip">LangGraph</span><span class="tech-chip">SPARQL</span><span class="tech-chip">Vector Embeddings</span><span class="tech-chip">NLTK</span><span class="tech-chip">ChromaDB</span><span class="tech-chip">Virtuoso</span><span class="tech-chip">Copilot Studio</span><span class="tech-chip">Claude Code</span><span class="tech-chip">LLM Evaluation</span>
+      <div class="stack-group reveal reveal-delay-2">
+        <div class="stack-group-label">ML / AI / Knowledge Graphs</div>
+        <div class="stack-chips">
+          <span class="tech-chip">LangChain</span><span class="tech-chip">PyTorch</span><span class="tech-chip">TensorFlow</span><span class="tech-chip">XGBoost</span><span class="tech-chip">Scikit-learn</span><span class="tech-chip">OpenCV</span><span class="tech-chip">HuggingFace</span><span class="tech-chip">RAG</span><span class="tech-chip">Knowledge Graphs</span><span class="tech-chip">AG2</span><span class="tech-chip">LangGraph</span><span class="tech-chip">SPARQL</span><span class="tech-chip">Vector Embeddings</span><span class="tech-chip">NLTK</span><span class="tech-chip">ChromaDB</span><span class="tech-chip">Virtuoso</span><span class="tech-chip">Copilot Studio</span><span class="tech-chip">Claude Code</span><span class="tech-chip">LLM Evaluation</span>
+        </div>
       </div>
-    </div>
-  </div>
-  <div class="ticker-wrap" style="margin-top:1rem">
-    <div class="ticker-label">Data Engineering & Cloud</div>
-    <div class="ticker-track">
-      <div class="ticker-inner">
-        <span class="tech-chip">Apache Airflow</span><span class="tech-chip">Apache Spark</span><span class="tech-chip">Databricks</span><span class="tech-chip">Apache Flink</span><span class="tech-chip">Apache Hudi</span><span class="tech-chip">AWS</span><span class="tech-chip">Azure</span><span class="tech-chip">GCP</span><span class="tech-chip">Docker</span><span class="tech-chip">Tableau</span><span class="tech-chip">CI/CD</span><span class="tech-chip">Hadoop</span><span class="tech-chip">Delta Lake</span><span class="tech-chip">dbt</span><span class="tech-chip">Kafka</span><span class="tech-chip">Snowflake Tasks/Snowpark</span><span class="tech-chip">Power BI</span><span class="tech-chip">FastAPI</span><span class="tech-chip">Kubernetes</span><span class="tech-chip">Neo4j</span><span class="tech-chip">Microsoft Fabric</span>
-        <span class="tech-chip">Apache Airflow</span><span class="tech-chip">Apache Spark</span><span class="tech-chip">Databricks</span><span class="tech-chip">Apache Flink</span><span class="tech-chip">Apache Hudi</span><span class="tech-chip">AWS</span><span class="tech-chip">Azure</span><span class="tech-chip">GCP</span><span class="tech-chip">Docker</span><span class="tech-chip">Tableau</span><span class="tech-chip">CI/CD</span><span class="tech-chip">Hadoop</span><span class="tech-chip">Delta Lake</span><span class="tech-chip">dbt</span><span class="tech-chip">Kafka</span><span class="tech-chip">Snowflake Tasks/Snowpark</span><span class="tech-chip">Power BI</span><span class="tech-chip">FastAPI</span><span class="tech-chip">Kubernetes</span><span class="tech-chip">Neo4j</span><span class="tech-chip">Microsoft Fabric</span>
-        <span class="tech-chip">Apache Airflow</span><span class="tech-chip">Apache Spark</span><span class="tech-chip">Databricks</span><span class="tech-chip">Apache Flink</span><span class="tech-chip">Apache Hudi</span><span class="tech-chip">AWS</span><span class="tech-chip">Azure</span><span class="tech-chip">GCP</span><span class="tech-chip">Docker</span><span class="tech-chip">Tableau</span><span class="tech-chip">CI/CD</span><span class="tech-chip">Hadoop</span><span class="tech-chip">Delta Lake</span><span class="tech-chip">dbt</span><span class="tech-chip">Kafka</span><span class="tech-chip">Snowflake Tasks/Snowpark</span><span class="tech-chip">Power BI</span><span class="tech-chip">FastAPI</span><span class="tech-chip">Kubernetes</span><span class="tech-chip">Neo4j</span><span class="tech-chip">Microsoft Fabric</span>
+      <div class="stack-group reveal reveal-delay-3">
+        <div class="stack-group-label">Data Engineering & Cloud</div>
+        <div class="stack-chips">
+          <span class="tech-chip">Apache Airflow</span><span class="tech-chip">Apache Spark</span><span class="tech-chip">Databricks</span><span class="tech-chip">Apache Flink</span><span class="tech-chip">Apache Hudi</span><span class="tech-chip">AWS</span><span class="tech-chip">Azure</span><span class="tech-chip">GCP</span><span class="tech-chip">Docker</span><span class="tech-chip">Tableau</span><span class="tech-chip">CI/CD</span><span class="tech-chip">Hadoop</span><span class="tech-chip">Delta Lake</span><span class="tech-chip">dbt</span><span class="tech-chip">Kafka</span><span class="tech-chip">Snowflake Tasks/Snowpark</span><span class="tech-chip">Power BI</span><span class="tech-chip">FastAPI</span><span class="tech-chip">Kubernetes</span><span class="tech-chip">Neo4j</span><span class="tech-chip">Microsoft Fabric</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1013,7 +991,7 @@
 
 <footer>
   <div class="container">
-    <p>Built by <span>Naishal Shah</span> · <span>2026</span> · Forward Deployed Data & AI Engineer · Indiana, USA</p>
+    <p>Built by <span>Naishal Shah</span> · <span>2026</span> · Forward Deployed Data & AI Engineer · USA</p>
   </div>
 </footer>
 
