@@ -94,20 +94,21 @@
     .btn-primary:hover { opacity:.85; transform:translateY(-2px); }
     .btn-outline { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.8rem; border:1px solid var(--text); color:var(--text); font-family:var(--font-mono); font-size:.75rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; border-radius:3px; text-decoration:none; transition:border-color .2s,color .2s; }
     .btn-outline:hover { border-color:var(--accent); color:var(--accent); }
-    .hero-stats { display:flex; flex-direction:column; border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:2px; background:var(--surface); min-width:250px; }
+    .hero-stats { border:1px solid var(--border); border-top:3px solid var(--accent); border-radius:2px; background:var(--surface); min-width:280px; }
     .hero-stats-label { font-family:var(--font-mono); font-size:.6rem; letter-spacing:.18em; text-transform:uppercase; color:var(--accent2); padding:.85rem 1.3rem .7rem; border-bottom:1px solid var(--border); }
-    .stat-row { display:flex; align-items:center; gap:1rem; padding:1.05rem 1.3rem; border-bottom:1px solid var(--border); transition:background .2s; }
-    .stat-row:hover { background:var(--surface2); }
-    .stat-row:last-child { border-bottom:none; }
-    .stat-idx { font-family:var(--font-mono); font-size:.62rem; color:var(--border); min-width:16px; }
-    .stat-num { font-family:var(--font-display); font-weight:800; font-size:2.1rem; color:var(--accent); line-height:1; min-width:82px;
+    .stats-grid { display:grid; grid-template-columns:1fr 1fr; }
+    .stat-tile { position:relative; padding:1.2rem 1.2rem 1.1rem; border-right:1px solid var(--border); border-bottom:1px solid var(--border); transition:background .2s; }
+    .stat-tile:nth-child(2n) { border-right:none; }
+    .stat-tile:nth-child(3), .stat-tile:nth-child(4) { border-bottom:none; }
+    .stat-tile:hover { background:var(--surface2); }
+    .stat-idx { position:absolute; top:.7rem; right:.9rem; font-family:var(--font-mono); font-size:.56rem; color:var(--border); }
+    .stat-num { display:block; font-family:var(--font-display); font-weight:800; font-size:1.85rem; color:var(--accent); line-height:1; margin-bottom:.55rem;
       animation: statPop .5s cubic-bezier(.22,1,.36,1) both; }
     @keyframes statPop { from{opacity:0;transform:scale(.7);} to{opacity:1;transform:none;} }
-    .stat-row:nth-child(2) .stat-num{animation-delay:.3s;}
-    .stat-row:nth-child(3) .stat-num{animation-delay:.45s;}
-    .stat-row:nth-child(4) .stat-num{animation-delay:.6s;}
-    .stat-row:nth-child(5) .stat-num{animation-delay:.75s;}
-    .stat-label { font-family:var(--font-mono); font-size:.6rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); text-align:right; margin-left:auto; }
+    .stat-tile:nth-child(2) .stat-num{animation-delay:.3s;}
+    .stat-tile:nth-child(3) .stat-num{animation-delay:.45s;}
+    .stat-tile:nth-child(4) .stat-num{animation-delay:.6s;}
+    .stat-label { font-family:var(--font-mono); font-size:.58rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); line-height:1.4; }
 
     /* ABOUT */
     #about { padding:120px 0; border-top:1px solid var(--border); }
@@ -208,11 +209,18 @@
     /* TECH STACK */
     #skills { padding:120px 0; border-top:1px solid var(--border); }
     .skills-intro { max-width:560px; margin:1.2rem 0 3rem; font-size:.95rem; color:var(--muted); font-weight:300; line-height:1.7; }
-    .stack-groups { display:flex; flex-direction:column; gap:2.2rem; }
-    .stack-group-label { font-family:var(--font-mono); font-size:.64rem; letter-spacing:.16em; text-transform:uppercase; color:var(--accent2); padding-bottom:.7rem; border-bottom:1px solid var(--border); margin-bottom:1.1rem; }
-    .stack-chips { display:flex; flex-wrap:wrap; gap:.6rem; }
-    .tech-chip { display:inline-flex; align-items:center; padding:.5rem 1.1rem; border:1px solid var(--border); border-radius:100px; background:var(--surface); font-family:var(--font-mono); font-size:.68rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted2); white-space:nowrap; transition:border-color .2s,color .2s; cursor:default; }
-    .tech-chip:hover { border-color:var(--accent); color:var(--text); }
+    .stack-groups { display:flex; flex-direction:column; gap:2.6rem; }
+    .stack-group-header { display:flex; align-items:center; gap:1rem; margin-bottom:1.2rem; }
+    .stack-badge { width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .stack-badge svg { width:24px; height:24px; }
+    .badge-lang { background:var(--accent); }
+    .badge-ml { background:var(--accent2); }
+    .badge-data { background:var(--text); }
+    .stack-group-title { font-family:var(--font-display); font-weight:700; font-size:1.35rem; color:var(--text); text-transform:uppercase; letter-spacing:.01em; }
+    .stack-card { background:var(--surface); border:1px solid var(--border); border-radius:4px; padding:1.8rem 1.6rem; display:flex; flex-wrap:wrap; gap:1.5rem .8rem; }
+    .stack-item { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:.55rem; width:82px; text-align:center; min-height:56px; }
+    .stack-item img { width:28px; height:28px; object-fit:contain; }
+    .stack-item span { font-family:var(--font-mono); font-size:.58rem; letter-spacing:.02em; color:var(--muted); line-height:1.3; text-transform:uppercase; }
 
     /* PERSONAL */
     #personal { padding:120px 0; border-top:1px solid var(--border); }
@@ -355,31 +363,33 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M9 18l6-6-6-6"/></svg>
             See My Work
           </a>
-          <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" class="btn-outline">LinkedIn</a>
-          <a href="https://github.com/mrnaishal" target="_blank" class="btn-outline">GitHub</a>
+          <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" rel="noopener noreferrer" class="btn-outline">LinkedIn</a>
+          <a href="https://github.com/mrnaishal" target="_blank" rel="noopener noreferrer" class="btn-outline">GitHub</a>
         </div>
       </div>
       <div class="hero-stats">
         <div class="hero-stats-label">Production Metrics</div>
-        <div class="stat-row">
-          <span class="stat-idx">01</span>
-          <span class="stat-num">10M</span>
-          <span class="stat-label">Msgs/Day<br/>Migrated</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-idx">02</span>
-          <span class="stat-num">194</span>
-          <span class="stat-label">Countries of<br/>WHO Data</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-idx">03</span>
-          <span class="stat-num">500K+</span>
-          <span class="stat-label">Events/Day<br/>Streamed</span>
-        </div>
-        <div class="stat-row">
-          <span class="stat-idx">04</span>
-          <span class="stat-num">$150K</span>
-          <span class="stat-label">Per Year<br/>Saved</span>
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span class="stat-idx">01</span>
+            <span class="stat-num">10M</span>
+            <span class="stat-label">Msgs/Day Migrated</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-idx">02</span>
+            <span class="stat-num">12X</span>
+            <span class="stat-label">Faster Ingestion</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-idx">03</span>
+            <span class="stat-num">500K+</span>
+            <span class="stat-label">Events/Day Streamed</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-idx">04</span>
+            <span class="stat-num">$150K</span>
+            <span class="stat-label">Per Year Saved</span>
+          </div>
         </div>
       </div>
     </div>
@@ -402,11 +412,11 @@
         <p>My sweet spot is the full stack from pipeline to model to the meeting where it gets adopted. Lately that means agentic AI: LangGraph workflows validating WHO data across 194 countries, and research on grounding LLMs in knowledge graphs so they stop making things up.</p>
         <p>When I'm not staring at dashboards or debugging pipelines, I'm probably watching football, stressing about cricket scores, or getting absolutely destroyed in CS2.</p>
         <div class="about-links">
-          <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" class="link-chip">
+          <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" rel="noopener noreferrer" class="link-chip">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             LinkedIn
           </a>
-          <a href="https://github.com/mrnaishal" target="_blank" class="link-chip">
+          <a href="https://github.com/mrnaishal" target="_blank" rel="noopener noreferrer" class="link-chip">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.28-.01-1.04-.01-2.04-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02.005 2.04.138 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.21.69.82.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12"/></svg>
             GitHub
           </a>
@@ -427,7 +437,7 @@
     <h2 class="sec-title reveal reveal-delay-1">WINS</h2>
     <div class="wins-grid">
 
-      <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_marchmadness-finalfour-datascience-activity-7450679162819993600-JsXN" target="_blank" class="win-record reveal reveal-delay-1">
+      <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_marchmadness-finalfour-datascience-activity-7450679162819993600-JsXN" target="_blank" rel="noopener noreferrer" class="win-record reveal reveal-delay-1">
         <div class="win-photo-frame">
           <img src="images/ncaa/hero.webp" alt="Naishal Shah holding the championship trophy and $2,500 check at the NCAA Men's Final Four Analytics Challenge" width="900" height="840" loading="lazy" />
           <span class="win-record-stamp">1st Place</span>
@@ -439,7 +449,7 @@
         <span class="win-record-link">View LinkedIn Post ↗</span>
       </a>
 
-      <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_nsbe-nsbe2026-baltimore-activity-7442729301243842560-4fzN" target="_blank" class="win-record reveal reveal-delay-2">
+      <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_nsbe-nsbe2026-baltimore-activity-7442729301243842560-4fzN" target="_blank" rel="noopener noreferrer" class="win-record reveal reveal-delay-2">
         <div class="win-photo-frame">
           <img src="images/nsbe/group.webp" alt="Naishal Shah with the CareRelay team at the Microsoft Agent-a-thon, NSBE 2026" width="1200" height="900" loading="lazy" />
           <span class="win-record-stamp">2nd Place</span>
@@ -447,10 +457,11 @@
         <div class="win-record-cap">FIG 02 / NSBE AGENT-A-THON / BALTIMORE</div>
         <div class="win-record-title">Microsoft Agent-a-thon, NSBE 2026</div>
         <p class="win-record-desc">Built CareRelay in a 1-hour sprint: clinical handovers cut from 45 minutes to under 30 seconds.</p>
+        <span class="win-record-date">March 2026</span>
         <span class="win-record-link">View LinkedIn Post ↗</span>
       </a>
 
-      <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_msld2026-nlp-ai-activity-7470759725706706944-ZGJ6" target="_blank" class="win-record reveal reveal-delay-3">
+      <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_msld2026-nlp-ai-activity-7470759725706706944-ZGJ6" target="_blank" rel="noopener noreferrer" class="win-record reveal reveal-delay-3">
         <div class="win-photo-frame">
           <img src="images/msld/group.webp" alt="Naishal Shah and the AI and NLP Lab team at MSLD 2026" width="900" height="711" loading="lazy" />
           <span class="win-record-stamp">Speaker</span>
@@ -458,6 +469,7 @@
         <div class="win-record-cap">FIG 03 / MSLD 2026 / UIUC</div>
         <div class="win-record-title">MSLD 2026, UIUC</div>
         <p class="win-record-desc">First-author poster: LLM OntologyRAG, extending a food agent with a description logic knowledge graph.</p>
+        <span class="win-record-date">April 2026</span>
         <span class="win-record-link">View LinkedIn Post ↗</span>
       </a>
 
@@ -490,11 +502,11 @@
           <div class="metric">75.5%<span>Within 4 Seeds</span></div>
         </div>
         <!-- TODO: Naishal — swap in the real NCAA repo URL once it's public -->
-        <a href="https://github.com/mrnaishal" target="_blank" class="project-link-row">
+        <a href="https://github.com/mrnaishal" target="_blank" rel="noopener noreferrer" class="project-link-row">
           <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.28-.01-1.04-.01-2.04-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02.005 2.04.138 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.21.69.82.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12"/></svg>
           View on GitHub
         </a>
-        <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_marchmadness-finalfour-datascience-activity-7450679162819993600-JsXN" target="_blank" class="project-link-row">
+        <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_marchmadness-finalfour-datascience-activity-7450679162819993600-JsXN" target="_blank" rel="noopener noreferrer" class="project-link-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           View LinkedIn Post
         </a>
@@ -504,10 +516,10 @@
         </a>
       </div>
 
-      <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_nsbe-nsbe2026-baltimore-activity-7442729301243842560-4fzN" target="_blank" class="project-card reveal reveal-delay-2">
+      <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_nsbe-nsbe2026-baltimore-activity-7442729301243842560-4fzN" target="_blank" rel="noopener noreferrer" class="project-card reveal reveal-delay-2">
         <span class="project-num">02</span>
         <span class="project-badge badge-research">2nd Place</span>
-        <h3 class="project-title">CARERELAY</h3>
+        <h3 class="project-title">CARE_RELAY</h3>
         <p class="project-desc">Clinical handovers are where patient-safety errors creep in: a nurse relays vitals, medications, and pending tasks from memory, under time pressure, between shifts. CareRelay is a Copilot Studio multi-agent assistant that removes the memory step — a nurse asks for a handover inside Microsoft Teams, and agents pull vitals, medications, and pending tasks straight from source systems and hand back a structured note the incoming nurse can act on immediately. Built and deployed solo, start to finish, in a live 1-hour build sprint at NSBE 2026 in Baltimore, judged against every other team building on the same brief.</p>
         <div class="project-tags">
           <span class="tag">Copilot Studio</span><span class="tag">Multi-Agent</span><span class="tag">Microsoft Teams</span><span class="tag">Agentic AI</span>
@@ -536,11 +548,11 @@
           <div class="metric">43+<span>Custom Measures</span></div>
           <div class="metric">Top 3<span>Stable Ranking</span></div>
         </div>
-        <a href="https://scholarworks.iu.edu/dspace/items/773b9a7e-6eb4-4e66-bde0-b0d925c1d697" target="_blank" class="project-link-row">
+        <a href="https://scholarworks.iu.edu/dspace/items/773b9a7e-6eb4-4e66-bde0-b0d925c1d697" target="_blank" rel="noopener noreferrer" class="project-link-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
           View on IU ScholarWorks
         </a>
-        <a href="https://www.linkedin.com/posts/shruthi-nagappan-749029191_powerbi-publichealth-womenshealth-ugcPost-7459654186780004352-dokU/" target="_blank" class="project-link-row">
+        <a href="https://www.linkedin.com/posts/shruthi-nagappan-749029191_powerbi-publichealth-womenshealth-ugcPost-7459654186780004352-dokU/" target="_blank" rel="noopener noreferrer" class="project-link-row">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
           View LinkedIn Post
         </a>
@@ -550,10 +562,10 @@
         </a>
       </div>
 
-      <a href="https://github.com/mrnaishal/Agentive-Med" target="_blank" class="project-card reveal reveal-delay-4">
+      <a href="https://github.com/mrnaishal/Agentive-Med" target="_blank" rel="noopener noreferrer" class="project-card reveal reveal-delay-4">
         <span class="project-num">04</span>
         <span class="project-badge badge-research">Research</span>
-        <h3 class="project-title">AGENTIVEMED + LLM ONTOLOGYRAG</h3>
+        <h3 class="project-title">AGENTIVE_MED + LLM ONTOLOGY_RAG</h3>
         <p class="project-desc">Multi-agent LLM assistant for Alzheimer's nutrition support, grounded in a 42.8M-triple RDF knowledge graph of ~454,000 USDA food products and 109 nutrients, served from a Virtuoso SPARQL endpoint. The follow-up research, LLM OntologyRAG (presented at MSLD 2026), benchmarks retrieval strategies over the graph: SPARQL-grounded answers reached 1.0 faithfulness with zero hallucination and unlocked category reasoning that flat text RAG can't do.</p>
         <div class="project-tags">
           <span class="tag">Python</span><span class="tag">AG2</span><span class="tag">Knowledge Graphs</span><span class="tag">SPARQL</span><span class="tag">RAG</span><span class="tag">Docker</span><span class="tag">LangGraph</span><span class="tag">ChromaDB</span><span class="tag">Virtuoso</span>
@@ -569,7 +581,7 @@
         </div>
       </a>
 
-      <a href="https://github.com/mrnaishal/Is-the-Dog-Happy" target="_blank" class="project-card reveal reveal-delay-1">
+      <a href="https://github.com/mrnaishal/Is-the-Dog-Happy" target="_blank" rel="noopener noreferrer" class="project-card reveal reveal-delay-1">
         <span class="project-num">05</span>
         <span class="project-badge badge-research">Research</span>
         <h3 class="project-title">IS THE DOG HAPPY?</h3>
@@ -588,7 +600,7 @@
         </div>
       </a>
 
-      <a href="https://github.com/mrnaishal/FPL-Optimization-Using-ML" target="_blank" class="project-card fun reveal reveal-delay-2">
+      <a href="https://github.com/mrnaishal/FPL-Optimization-Using-ML" target="_blank" rel="noopener noreferrer" class="project-card fun reveal reveal-delay-2">
         <span class="project-num">06</span>
         <span class="project-badge badge-fun">Fun Project</span>
         <h3 class="project-title">FPL OPTIMIZER</h3>
@@ -602,7 +614,7 @@
         </div>
       </a>
 
-      <a href="https://github.com/mrnaishal/Valorant-Team-Optimization" target="_blank" class="project-card fun reveal reveal-delay-3">
+      <a href="https://github.com/mrnaishal/Valorant-Team-Optimization" target="_blank" rel="noopener noreferrer" class="project-card fun reveal reveal-delay-3">
         <span class="project-num">07</span>
         <span class="project-badge badge-fun">Fun Project</span>
         <h3 class="project-title">VALORANT TEAM OPT.</h3>
@@ -616,7 +628,7 @@
         </div>
       </a>
 
-      <a href="https://github.com/mrnaishal" target="_blank" class="github-all-btn reveal">
+      <a href="https://github.com/mrnaishal" target="_blank" rel="noopener noreferrer" class="github-all-btn reveal">
         <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.28-.01-1.04-.01-2.04-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02.005 2.04.138 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.21.69.82.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12"/></svg>
         View Other Projects on GitHub →
       </a>
@@ -751,8 +763,8 @@
           <div class="research-meta">AI and NLP Lab, IU Bloomington · advised by Prof. Damir Cavar</div>
           <p class="research-desc">Standard text RAG retrieves flat text that can't support logical reasoning. We stream 3.4 GB of USDA data into a 42.8M-triple knowledge graph and benchmark three grounding strategies; executed SPARQL drives hallucination to zero, and the real finding is the speed vs grounding vs reasoning tradeoff a production router should exploit.</p>
           <div class="research-links">
-            <a href="docs/LLM-OntologyRAG-MSLD-2026-Poster.pdf" target="_blank" class="project-link-row">Poster PDF ↗</a>
-            <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_msld2026-nlp-ai-activity-7470759725706706944-ZGJ6" target="_blank" class="project-link-row">LinkedIn Post ↗</a>
+            <a href="docs/LLM-OntologyRAG-MSLD-2026-Poster.pdf" target="_blank" rel="noopener noreferrer" class="project-link-row">Poster PDF ↗</a>
+            <a href="https://www.linkedin.com/posts/naishal-shah-94b005181_msld2026-nlp-ai-activity-7470759725706706944-ZGJ6" target="_blank" rel="noopener noreferrer" class="project-link-row">LinkedIn Post ↗</a>
           </div>
         </div>
       </div>
@@ -768,7 +780,7 @@
           <h3 class="research-title">Dove Recovery House Site Selection Analysis</h3>
           <p class="research-desc">Statewide analysis of substance use, treatment access, and economic stress to recommend where a women's recovery nonprofit should build next.</p>
           <div class="research-links">
-            <a href="https://scholarworks.iu.edu/dspace/items/773b9a7e-6eb4-4e66-bde0-b0d925c1d697" target="_blank" class="project-link-row">IU ScholarWorks ↗</a>
+            <a href="https://scholarworks.iu.edu/dspace/items/773b9a7e-6eb4-4e66-bde0-b0d925c1d697" target="_blank" rel="noopener noreferrer" class="project-link-row">IU ScholarWorks ↗</a>
           </div>
         </div>
       </div>
@@ -782,27 +794,95 @@
     <div class="sec-label reveal">SEC 06 <span class="slash">/</span> TECH STACK</div>
     <h2 class="sec-title reveal reveal-delay-1">MY TOOLKIT</h2>
     <p class="skills-intro reveal reveal-delay-2">
-      The stuff I actually reach for day-to-day, organized by where it sits in the stack.
+      The stuff I actually reach for day-to-day, organized by where it sits in the stack. Logos load from a public icon registry — a few of the more niche tools (LangGraph, SPARQL, Copilot Studio) don't have one yet, so those just show as text.
     </p>
     <div class="stack-groups">
+
       <div class="stack-group reveal reveal-delay-1">
-        <div class="stack-group-label">Languages & Core</div>
-        <div class="stack-chips">
-          <span class="tech-chip">Python</span><span class="tech-chip">SQL</span><span class="tech-chip">Scala</span><span class="tech-chip">Pandas</span><span class="tech-chip">NumPy</span><span class="tech-chip">PySpark</span><span class="tech-chip">Matplotlib</span><span class="tech-chip">PostgreSQL</span><span class="tech-chip">Snowflake</span><span class="tech-chip">Hive</span><span class="tech-chip">Jupyter</span><span class="tech-chip">Git</span>
+        <div class="stack-group-header">
+          <div class="stack-badge badge-lang">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#EDEEE9" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+          </div>
+          <div class="stack-group-title">Languages & Core</div>
+        </div>
+        <div class="stack-card">
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/python" alt="" onerror="this.remove()" /><span>Python</span></div>
+          <div class="stack-item"><span>SQL</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/scala" alt="" onerror="this.remove()" /><span>Scala</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/pandas" alt="" onerror="this.remove()" /><span>Pandas</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/numpy" alt="" onerror="this.remove()" /><span>NumPy</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/apachespark" alt="" onerror="this.remove()" /><span>PySpark</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/matplotlib" alt="" onerror="this.remove()" /><span>Matplotlib</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/postgresql" alt="" onerror="this.remove()" /><span>PostgreSQL</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/snowflake" alt="" onerror="this.remove()" /><span>Snowflake</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/apachehive" alt="" onerror="this.remove()" /><span>Hive</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/jupyter" alt="" onerror="this.remove()" /><span>Jupyter</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/git" alt="" onerror="this.remove()" /><span>Git</span></div>
         </div>
       </div>
+
       <div class="stack-group reveal reveal-delay-2">
-        <div class="stack-group-label">ML / AI / Knowledge Graphs</div>
-        <div class="stack-chips">
-          <span class="tech-chip">LangChain</span><span class="tech-chip">PyTorch</span><span class="tech-chip">TensorFlow</span><span class="tech-chip">XGBoost</span><span class="tech-chip">Scikit-learn</span><span class="tech-chip">OpenCV</span><span class="tech-chip">HuggingFace</span><span class="tech-chip">RAG</span><span class="tech-chip">Knowledge Graphs</span><span class="tech-chip">AG2</span><span class="tech-chip">LangGraph</span><span class="tech-chip">SPARQL</span><span class="tech-chip">Vector Embeddings</span><span class="tech-chip">NLTK</span><span class="tech-chip">ChromaDB</span><span class="tech-chip">Virtuoso</span><span class="tech-chip">Copilot Studio</span><span class="tech-chip">Claude Code</span><span class="tech-chip">LLM Evaluation</span>
+        <div class="stack-group-header">
+          <div class="stack-badge badge-ml">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#EDEEE9" stroke-width="2"><circle cx="5" cy="6" r="3"/><circle cx="19" cy="6" r="3"/><circle cx="12" cy="18" r="3"/><path d="M7.5 7.5L10 16M16.5 7.5L14 16M8 6h8"/></svg>
+          </div>
+          <div class="stack-group-title">ML / AI / Knowledge Graphs</div>
+        </div>
+        <div class="stack-card">
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/langchain" alt="" onerror="this.remove()" /><span>LangChain</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/pytorch" alt="" onerror="this.remove()" /><span>PyTorch</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/tensorflow" alt="" onerror="this.remove()" /><span>TensorFlow</span></div>
+          <div class="stack-item"><span>XGBoost</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/scikitlearn" alt="" onerror="this.remove()" /><span>Scikit-learn</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/opencv" alt="" onerror="this.remove()" /><span>OpenCV</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/huggingface" alt="" onerror="this.remove()" /><span>HuggingFace</span></div>
+          <div class="stack-item"><span>RAG</span></div>
+          <div class="stack-item"><span>Knowledge Graphs</span></div>
+          <div class="stack-item"><span>AG2</span></div>
+          <div class="stack-item"><span>LangGraph</span></div>
+          <div class="stack-item"><span>SPARQL</span></div>
+          <div class="stack-item"><span>Vector Embeddings</span></div>
+          <div class="stack-item"><span>NLTK</span></div>
+          <div class="stack-item"><span>ChromaDB</span></div>
+          <div class="stack-item"><span>Virtuoso</span></div>
+          <div class="stack-item"><span>Copilot Studio</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/claude" alt="" onerror="this.remove()" /><span>Claude Code</span></div>
+          <div class="stack-item"><span>LLM Evaluation</span></div>
         </div>
       </div>
+
       <div class="stack-group reveal reveal-delay-3">
-        <div class="stack-group-label">Data Engineering & Cloud</div>
-        <div class="stack-chips">
-          <span class="tech-chip">Apache Airflow</span><span class="tech-chip">Apache Spark</span><span class="tech-chip">Databricks</span><span class="tech-chip">Apache Flink</span><span class="tech-chip">Apache Hudi</span><span class="tech-chip">AWS</span><span class="tech-chip">Azure</span><span class="tech-chip">GCP</span><span class="tech-chip">Docker</span><span class="tech-chip">Tableau</span><span class="tech-chip">CI/CD</span><span class="tech-chip">Hadoop</span><span class="tech-chip">Delta Lake</span><span class="tech-chip">dbt</span><span class="tech-chip">Kafka</span><span class="tech-chip">Snowflake Tasks/Snowpark</span><span class="tech-chip">Power BI</span><span class="tech-chip">FastAPI</span><span class="tech-chip">Kubernetes</span><span class="tech-chip">Neo4j</span><span class="tech-chip">Microsoft Fabric</span>
+        <div class="stack-group-header">
+          <div class="stack-badge badge-data">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#EDEEE9" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="1"/><rect x="3" y="14" width="18" height="6" rx="1"/></svg>
+          </div>
+          <div class="stack-group-title">Data Engineering & Cloud</div>
+        </div>
+        <div class="stack-card">
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/apacheairflow" alt="" onerror="this.remove()" /><span>Airflow</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/apachespark" alt="" onerror="this.remove()" /><span>Apache Spark</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/databricks" alt="" onerror="this.remove()" /><span>Databricks</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/apacheflink" alt="" onerror="this.remove()" /><span>Apache Flink</span></div>
+          <div class="stack-item"><span>Apache Hudi</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/amazonaws" alt="" onerror="this.remove()" /><span>AWS</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/microsoftazure" alt="" onerror="this.remove()" /><span>Azure</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/googlecloud" alt="" onerror="this.remove()" /><span>GCP</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/docker" alt="" onerror="this.remove()" /><span>Docker</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/tableau" alt="" onerror="this.remove()" /><span>Tableau</span></div>
+          <div class="stack-item"><span>CI/CD</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/apachehadoop" alt="" onerror="this.remove()" /><span>Hadoop</span></div>
+          <div class="stack-item"><span>Delta Lake</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/dbt" alt="" onerror="this.remove()" /><span>dbt</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/apachekafka" alt="" onerror="this.remove()" /><span>Kafka</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/snowflake" alt="" onerror="this.remove()" /><span>Snowpark</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/powerbi" alt="" onerror="this.remove()" /><span>Power BI</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/fastapi" alt="" onerror="this.remove()" /><span>FastAPI</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/kubernetes" alt="" onerror="this.remove()" /><span>Kubernetes</span></div>
+          <div class="stack-item"><img src="https://cdn.simpleicons.org/neo4j" alt="" onerror="this.remove()" /><span>Neo4j</span></div>
+          <div class="stack-item"><span>Microsoft Fabric</span></div>
         </div>
       </div>
+
     </div>
   </div>
 </section>
@@ -900,7 +980,7 @@
     <h2 class="sec-title reveal reveal-delay-1">CERTIFICATES</h2>
     <div class="certs-grid">
       <!-- TODO: Naishal — swap in the real Microsoft Learn credential verification link -->
-      <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" class="cert-card" style="text-decoration:none;">
+      <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration:none;">
         <div class="cert-icon">DP</div>
         <div>
           <div class="cert-name">DP-700 · Microsoft Fabric Data Engineer Associate</div>
@@ -908,21 +988,21 @@
         </div>
       </a>
       <!-- TODO: Naishal — swap in the real Snowflake credential verification link -->
-      <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" class="cert-card" style="text-decoration:none;">
+      <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration:none;">
         <div class="cert-icon">❄</div>
         <div>
           <div class="cert-name">SnowPro Core (COF-C03)</div>
           <div class="cert-issuer">Snowflake · View on LinkedIn ↗</div>
         </div>
       </a>
-      <a href="https://www.datacamp.com/certificate/AEDS0010948696733" target="_blank" class="cert-card" style="text-decoration:none;">
+      <a href="https://www.datacamp.com/certificate/AEDS0010948696733" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration:none;">
         <div class="cert-icon">AI</div>
         <div>
           <div class="cert-name">AI Engineer for Data Scientists Associate</div>
           <div class="cert-issuer">DataCamp · View Certificate ↗</div>
         </div>
       </a>
-      <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" class="cert-card" style="text-decoration:none;">
+      <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration:none;">
         <div class="cert-icon">↯</div>
         <div>
           <div class="cert-name">CCA175 Spark and Hadoop Developer</div>
@@ -946,11 +1026,11 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             <div><div class="sl-label">Email</div><div class="sl-value">mrnaishal@gmail.com</div></div>
           </a>
-          <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" class="social-link">
+          <a href="https://www.linkedin.com/in/naishal-shah-94b005181/" target="_blank" rel="noopener noreferrer" class="social-link">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             <div><div class="sl-label">LinkedIn</div><div class="sl-value">naishal-shah-94b005181</div></div>
           </a>
-          <a href="https://github.com/mrnaishal" target="_blank" class="social-link">
+          <a href="https://github.com/mrnaishal" target="_blank" rel="noopener noreferrer" class="social-link">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.28-.01-1.04-.01-2.04-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 013-.4c1.02.005 2.04.138 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .32.21.69.82.57C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12"/></svg>
             <div><div class="sl-label">GitHub</div><div class="sl-value">@mrnaishal</div></div>
           </a>

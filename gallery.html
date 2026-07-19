@@ -72,23 +72,25 @@
       ncaa: {
         label: 'NCAA Seed Prediction',
         slides: [
-          { src: 'images/ncaa/dashboard/01.webp', w: 616, h: 492 },
-          { src: 'images/ncaa/dashboard/02.webp', w: 608, h: 480 },
-          { src: 'images/ncaa/dashboard/03.webp', w: 613, h: 491 },
-          { src: 'images/ncaa/dashboard/04.webp', w: 616, h: 491 },
-          { src: 'images/ncaa/dashboard/05.webp', w: 615, h: 490 },
-          { src: 'images/ncaa/dashboard/06.webp', w: 617, h: 490 },
-          { src: 'images/ncaa/dashboard/07.webp', w: 617, h: 493 }
+          { src: 'images/ncaa/dashboard/01.webp', w: 1204, h: 956, caption: 'Feature Engineering & Importance' },
+          { src: 'images/ncaa/dashboard/02.webp', w: 1184, h: 938, caption: 'The Tournament Pipeline: Conference Tier → Seed Range' },
+          { src: 'images/ncaa/dashboard/03.webp', w: 1200, h: 961, caption: 'Model Accuracy: Actual vs. Predicted Seed' },
+          { src: 'images/ncaa/dashboard/04.webp', w: 1207, h: 963, caption: 'Conference Bid Analysis — Overview' },
+          { src: 'images/ncaa/dashboard/05.webp', w: 1195, h: 951, caption: 'Conference Bid Analysis — Power Conferences' },
+          { src: 'images/ncaa/dashboard/06.webp', w: 1206, h: 962, caption: 'Conference Bid Analysis — Mid-Major Conferences' },
+          { src: 'images/ncaa/dashboard/07.webp', w: 1207, h: 960, caption: 'The College Basketball Landscape: 362 Programs, 31 Conferences' },
+          { src: 'images/ncaa/dashboard/08.webp', w: 1209, h: 962, caption: 'What the Committee Actually Rewards — Success Factors' }
         ]
       },
       dove: {
         label: 'Dove Recovery House Site Selection',
         slides: [
-          { src: 'images/dove/dashboard/01.webp', w: 800, h: 442 },
-          { src: 'images/dove/dashboard/02.webp', w: 1600, h: 900 },
-          { src: 'images/dove/dashboard/03.webp', w: 800, h: 451 },
-          { src: 'images/dove/dashboard/04.webp', w: 800, h: 450 },
-          { src: 'images/dove/dashboard/05.webp', w: 1600, h: 899 }
+          { src: 'images/dove/dashboard/01.webp', w: 1600, h: 918, caption: "Overview & Women's Context" },
+          { src: 'images/dove/dashboard/02.webp', w: 1600, h: 917, caption: 'OTP Access — Drive Time to Treatment' },
+          { src: 'images/dove/dashboard/03.webp', w: 1600, h: 920, caption: 'OD Touchpoints — Priority Scoring' },
+          { src: 'images/dove/dashboard/04.webp', w: 1600, h: 918, caption: 'Drug Overdose Mortality by County' },
+          { src: 'images/dove/dashboard/05.webp', w: 1600, h: 900, caption: '4th Center Analysis — Top Recommended Counties' },
+          { src: 'images/dove/dashboard/06.webp', w: 1600, h: 899, caption: 'Custom Weight Explorer — Stakeholder Stress-Test' }
         ]
       }
     };
@@ -106,8 +108,8 @@
       var proj = projects[key];
       stage.innerHTML = proj.slides.map(function(s, i) {
         return '<div class="gallery-slide' + (i === 0 ? ' active' : '') + '" data-index="' + i + '">' +
-          '<img src="' + s.src + '" alt="' + proj.label + ' dashboard screenshot ' + (i + 1) + '" width="' + s.w + '" height="' + s.h + '" />' +
-          '<div class="gallery-caption">' + proj.label + ' — Dashboard ' + (i + 1) + ' of ' + proj.slides.length + '</div>' +
+          '<img src="' + s.src + '" alt="' + proj.label + ' — ' + s.caption + '" width="' + s.w + '" height="' + s.h + '" />' +
+          '<div class="gallery-caption">' + proj.label + ' — ' + s.caption + '</div>' +
         '</div>';
       }).join('');
       updateCounter();
