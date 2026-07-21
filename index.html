@@ -114,8 +114,14 @@
     #about { padding:120px 0; border-top:1px solid var(--border); }
     .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:5rem; align-items:start; margin-top:3rem; }
     .about-photo-wrap { position:relative; }
-    .about-photo { width:100%; aspect-ratio:4/5; border-radius:4px; background:var(--surface2); border:1px solid var(--text); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:.8rem; padding:6px; }
-    .about-photo img { border-radius:2px; }
+    .about-photo { width:100%; aspect-ratio:4/5; border-radius:4px; background:var(--surface); border:1px solid var(--text); display:flex; align-items:flex-end; justify-content:center; position:relative; overflow:hidden; }
+    .about-photo::before {
+      content:''; position:absolute; inset:0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size:24px 24px; opacity:.5;
+    }
+    .about-photo img { position:relative; z-index:1; width:82%; height:92%; object-fit:contain; object-position:bottom; filter:drop-shadow(0 14px 10px rgba(23,26,30,.16)); }
+    .about-photo-cap { position:absolute; bottom:.9rem; left:1.1rem; z-index:2; font-family:var(--font-mono); font-size:.6rem; letter-spacing:.08em; color:var(--muted2); text-transform:uppercase; background:var(--surface); padding:.2rem .5rem; border:1px solid var(--border); border-radius:2px; }
     .about-text p { color:var(--muted); font-size:.97rem; margin-bottom:1.2rem; font-weight:300; }
     .about-text p strong { color:var(--text); font-weight:500; }
     .about-links { display:flex; gap:.8rem; flex-wrap:wrap; margin-top:2rem; }
@@ -404,7 +410,8 @@
     <div class="about-grid">
       <div class="about-photo-wrap reveal reveal-delay-1">
         <div class="about-photo">
-          <img src="Naishal_photo2.jpg" alt="Naishal Shah" style="width:100%;height:100%;object-fit:cover;" />
+          <img src="images/about/naishal-cutout.webp" alt="Naishal Shah" width="421" height="592" />
+          <span class="about-photo-cap">FIG 00 / NAISHAL SHAH</span>
         </div>
       </div>
       <div class="about-text reveal reveal-delay-2">
@@ -807,12 +814,12 @@
         </div>
         <div class="stack-card">
           <div class="stack-item"><img src="https://cdn.simpleicons.org/python" alt="" onerror="this.remove()" /><span>Python</span></div>
-          <div class="stack-item"><span>SQL</span></div>
+          <div class="stack-item"><img src="images/logos/sql.webp" alt="" /><span>SQL</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/scala" alt="" onerror="this.remove()" /><span>Scala</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/pandas" alt="" onerror="this.remove()" /><span>Pandas</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/numpy" alt="" onerror="this.remove()" /><span>NumPy</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/apachespark" alt="" onerror="this.remove()" /><span>PySpark</span></div>
-          <div class="stack-item"><img src="https://cdn.simpleicons.org/matplotlib" alt="" onerror="this.remove()" /><span>Matplotlib</span></div>
+          <div class="stack-item"><img src="images/logos/matplotlib.webp" alt="" /><span>Matplotlib</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/postgresql" alt="" onerror="this.remove()" /><span>PostgreSQL</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/snowflake" alt="" onerror="this.remove()" /><span>Snowflake</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/apachehive" alt="" onerror="this.remove()" /><span>Hive</span></div>
@@ -832,22 +839,22 @@
           <div class="stack-item"><img src="https://cdn.simpleicons.org/langchain" alt="" onerror="this.remove()" /><span>LangChain</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/pytorch" alt="" onerror="this.remove()" /><span>PyTorch</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/tensorflow" alt="" onerror="this.remove()" /><span>TensorFlow</span></div>
-          <div class="stack-item"><span>XGBoost</span></div>
+          <div class="stack-item"><img src="images/logos/xgboost.webp" alt="" /><span>XGBoost</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/scikitlearn" alt="" onerror="this.remove()" /><span>Scikit-learn</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/opencv" alt="" onerror="this.remove()" /><span>OpenCV</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/huggingface" alt="" onerror="this.remove()" /><span>HuggingFace</span></div>
-          <div class="stack-item"><span>RAG</span></div>
-          <div class="stack-item"><span>Knowledge Graphs</span></div>
-          <div class="stack-item"><span>AG2</span></div>
-          <div class="stack-item"><span>LangGraph</span></div>
-          <div class="stack-item"><span>SPARQL</span></div>
-          <div class="stack-item"><span>Vector Embeddings</span></div>
-          <div class="stack-item"><span>NLTK</span></div>
-          <div class="stack-item"><span>ChromaDB</span></div>
-          <div class="stack-item"><span>Virtuoso</span></div>
-          <div class="stack-item"><span>Copilot Studio</span></div>
+          <div class="stack-item"><img src="images/logos/rag.webp" alt="" /><span>RAG</span></div>
+          <div class="stack-item"><img src="images/logos/knowledge-graphs.webp" alt="" /><span>Knowledge Graphs</span></div>
+          <div class="stack-item"><img src="images/logos/ag2.webp" alt="" /><span>AG2</span></div>
+          <div class="stack-item"><img src="images/logos/langgraph.webp" alt="" /><span>LangGraph</span></div>
+          <div class="stack-item"><img src="images/logos/sparql.webp" alt="" /><span>SPARQL</span></div>
+          <div class="stack-item"><img src="images/logos/vector-embeddings.webp" alt="" /><span>Vector Embeddings</span></div>
+          <div class="stack-item"><img src="images/logos/nltk.webp" alt="" /><span>NLTK</span></div>
+          <div class="stack-item"><img src="images/logos/chromadb.webp" alt="" /><span>ChromaDB</span></div>
+          <div class="stack-item"><img src="images/logos/virtuoso.webp" alt="" /><span>Virtuoso</span></div>
+          <div class="stack-item"><img src="images/logos/copilot-studio.webp" alt="" /><span>Copilot Studio</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/claude" alt="" onerror="this.remove()" /><span>Claude Code</span></div>
-          <div class="stack-item"><span>LLM Evaluation</span></div>
+          <div class="stack-item"><img src="images/logos/llm-evaluation.webp" alt="" /><span>LLM Evaluation</span></div>
         </div>
       </div>
 
@@ -863,23 +870,23 @@
           <div class="stack-item"><img src="https://cdn.simpleicons.org/apachespark" alt="" onerror="this.remove()" /><span>Apache Spark</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/databricks" alt="" onerror="this.remove()" /><span>Databricks</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/apacheflink" alt="" onerror="this.remove()" /><span>Apache Flink</span></div>
-          <div class="stack-item"><span>Apache Hudi</span></div>
-          <div class="stack-item"><img src="https://cdn.simpleicons.org/amazonaws" alt="" onerror="this.remove()" /><span>AWS</span></div>
-          <div class="stack-item"><img src="https://cdn.simpleicons.org/microsoftazure" alt="" onerror="this.remove()" /><span>Azure</span></div>
+          <div class="stack-item"><img src="images/logos/apache-hudi.webp" alt="" /><span>Apache Hudi</span></div>
+          <div class="stack-item"><img src="images/logos/aws.webp" alt="" /><span>AWS</span></div>
+          <div class="stack-item"><img src="images/logos/azure.webp" alt="" /><span>Azure</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/googlecloud" alt="" onerror="this.remove()" /><span>GCP</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/docker" alt="" onerror="this.remove()" /><span>Docker</span></div>
-          <div class="stack-item"><img src="https://cdn.simpleicons.org/tableau" alt="" onerror="this.remove()" /><span>Tableau</span></div>
-          <div class="stack-item"><span>CI/CD</span></div>
+          <div class="stack-item"><img src="images/logos/tableau.webp" alt="" /><span>Tableau</span></div>
+          <div class="stack-item"><img src="images/logos/cicd.webp" alt="" /><span>CI/CD</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/apachehadoop" alt="" onerror="this.remove()" /><span>Hadoop</span></div>
-          <div class="stack-item"><span>Delta Lake</span></div>
-          <div class="stack-item"><img src="https://cdn.simpleicons.org/dbt" alt="" onerror="this.remove()" /><span>dbt</span></div>
+          <div class="stack-item"><img src="images/logos/delta-lake.svg" alt="" /><span>Delta Lake</span></div>
+          <div class="stack-item"><img src="images/logos/dbt.webp" alt="" /><span>dbt</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/apachekafka" alt="" onerror="this.remove()" /><span>Kafka</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/snowflake" alt="" onerror="this.remove()" /><span>Snowpark</span></div>
-          <div class="stack-item"><img src="https://cdn.simpleicons.org/powerbi" alt="" onerror="this.remove()" /><span>Power BI</span></div>
+          <div class="stack-item"><img src="images/logos/power-bi.webp" alt="" /><span>Power BI</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/fastapi" alt="" onerror="this.remove()" /><span>FastAPI</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/kubernetes" alt="" onerror="this.remove()" /><span>Kubernetes</span></div>
           <div class="stack-item"><img src="https://cdn.simpleicons.org/neo4j" alt="" onerror="this.remove()" /><span>Neo4j</span></div>
-          <div class="stack-item"><span>Microsoft Fabric</span></div>
+          <div class="stack-item"><img src="images/logos/microsoft-fabric.webp" alt="" /><span>Microsoft Fabric</span></div>
         </div>
       </div>
 
